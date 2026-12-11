@@ -1,930 +1,653 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>حسن فراس | Hassan Firas</title>
-    <!-- خط Cairo من Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome للأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-color: #0b0c10;
-            --card-bg: rgba(22, 27, 34, 0.75);
-            --border-color: rgba(255, 222, 77, 0.2);
-            --primary-accent: #FFDE4D;
-            --text-main: #f0f6fc;
-            --text-muted: #8b949e;
-            --whatsapp-color: #25D366;
-            --instagram-color: #E1306C;
-            --tiktok-color: #00f2fe;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسن فراس | مهندس أجهزة طبية وصانع محتوى</title>
+<meta name="description" content="حسن فراس، مهندس أجهزة طبية وصانع محتوى. تصوير UGC، تصوير الأجهزة الطبية، وتغطية المؤتمرات والمعارض للشركات. للتواصل: واتساب للأعمال.">
+<meta property="og:title" content="حسن فراس | مهندس أجهزة طبية وصانع محتوى">
+<meta property="og:description" content="أشارك معكم شغفي بالأجهزة الطبية والتقنية وخبرتي في المجال.">
+<meta name="theme-color" content="#0A0E15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hassan Firas","alternateName":"حسن فراس","jobTitle":"Medical device engineer · Content creator","sameAs":["https://instagram.com/z29u","https://www.tiktok.com/@1_6c"]}</script>
+<style>
+/* Direction: clinical sheet · strict 12-col · saffron (from his photo) + ink · tinted surfaces + hairlines, no shadows
+   · Readex Pro one family · motion: functional only. Source: DESIGN-v2.md / Figma page "R3 — من الصفر". */
+:root{
+  /* identity v4 "Pulse": midnight clinical + pulse mint + signal indigo */
+  --sheet:#0A0E15; --sheet-tint:#0E141E; --surface:#131A26; --ink:#EDF1F7; --ink-2:#97A3B6;
+  --line:rgb(237 241 247 / .08); --line-strong:rgb(237 241 247 / .16);
+  --saffron:#34E3C4; --saffron-deep:#14C9A9; --saffron-light:#8BF5E0; --on-saffron:#03201B;
+  --indigo:#7C8CFF;
+  --band:#060A10; --band-light:#162033; --on-band:#EDF1F7; --on-band-2:#97A3B6;
+  --num:"Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+  --font:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  /* fluid between 390 and 1440 */
+  --fl: (100vw - 390px) / 1050;
+  --t-display: clamp(48px, calc(48px + 40 * var(--fl)), 88px);
+  --t-stat:    clamp(40px, calc(40px + 28 * var(--fl)), 68px);
+  --t-h2:      clamp(32px, calc(32px + 24 * var(--fl)), 56px);
+  --t-h3:      clamp(22px, calc(22px + 6 * var(--fl)), 28px);
+  --t-brand:   clamp(18px, calc(18px + 4 * var(--fl)), 22px);
+  --t-lead:    clamp(18px, calc(18px + 4 * var(--fl)), 22px);
+  --t-body:    clamp(16px, calc(16px + 2 * var(--fl)), 18px);
+  --t-label:   clamp(16px, calc(16px + 2 * var(--fl)), 18px);
+  --t-meta: 14px;
+  --margin:20px; --gutter:16px; --section:64px;
+  --r-media:20px; --r-tile:16px; --r-pill:999px;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+@media (min-width:768px){ :root{ --margin:48px; --gutter:24px; --section:96px; --r-media:24px; } }
+@media (min-width:1200px){ :root{ --margin:96px; --section:128px; } }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:88px; }
+body{ margin:0; background:var(--sheet); color:var(--ink); font-family:var(--font); font-size:var(--t-body); line-height:1.7; -webkit-font-smoothing:antialiased; }
+img{ display:block; max-width:100%; height:auto; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,p{ margin:0; }
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; border-radius:6px; }
+.band :focus-visible{ outline-color:var(--on-band); }
+.saffron :focus-visible{ outline-color:var(--on-saffron); }
+bdi{ unicode-bidi:isolate; }
+.wrap{ width:100%; max-width:calc(1248px + 2 * var(--margin)); margin-inline:auto; padding-inline:var(--margin); }
+.grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--gutter); }
+@media (min-width:768px){ .grid{ grid-template-columns:repeat(8,minmax(0,1fr)); } }
+@media (min-width:1200px){ .grid{ grid-template-columns:repeat(12,minmax(0,1fr)); } }
 
-        body {
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 50% 10%, rgba(255, 222, 77, 0.08) 0%, transparent 60%),
-                radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.04) 0%, transparent 50%);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 15px 12px 30px 12px;
-            overflow-x: hidden;
-        }
+/* type */
+.t-display{ font-size:var(--t-display); font-weight:700; line-height:1.15; }
+.t-stat{ font-size:var(--t-stat); font-weight:600; line-height:1.1; }
+.t-h2{ font-size:var(--t-h2); font-weight:700; line-height:1.25; }
+.t-h3{ font-size:var(--t-h3); font-weight:600; line-height:1.4; }
+.t-brand{ font-size:var(--t-brand); font-weight:700; line-height:1.4; }
+.t-lead{ font-size:var(--t-lead); font-weight:400; line-height:1.6; }
+.t-body{ font-size:var(--t-body); font-weight:400; line-height:1.7; }
+.t-label{ font-size:var(--t-label); font-weight:500; line-height:1.5; }
+.t-meta{ font-size:var(--t-meta); font-weight:500; line-height:1.5; }
+.c2{ color:var(--ink-2); }
 
-        .container {
-            width: 100%;
-            max-width: 440px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            position: relative;
-        }
+/* buttons + links */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:12px 24px; border-radius:var(--r-pill);
+  font-size:var(--t-label); font-weight:500; line-height:1.5; white-space:nowrap; transition:transform 120ms var(--ease), background-color 150ms ease; }
+@media (min-width:768px){ .btn{ min-height:56px; padding:14px 28px 14px; } }
+.btn:active{ transform:scale(.98); }
+.btn svg{ width:22px; height:22px; flex:none; }
+.btn-primary{ background:var(--saffron); color:var(--on-saffron); }
+.btn-primary:hover{ background:#FFC21F; }
+.btn-dark{ background:var(--ink); color:var(--on-band); }
+.btn-dark:hover{ background:#262B33; }
+.btn-secondary{ box-shadow:inset 0 0 0 1.5px rgb(20 23 28 / .28); color:var(--ink); }
+.btn-secondary:hover{ background:rgb(20 23 28 / .05); }
+.saffron .btn-secondary{ box-shadow:inset 0 0 0 1.5px rgb(26 20 0 / .4); color:var(--on-saffron); }
+.link{ display:inline-flex; align-items:center; gap:8px; white-space:nowrap; min-height:44px; font-size:var(--t-label); font-weight:500; line-height:1.5; }
+.link svg{ width:20px; height:20px; flex:none; transition:transform 150ms var(--ease); }
+.link:hover svg{ transform:translateX(-3px); }
+[dir=ltr] .link svg, [dir=ltr] .arrow{ transform:scaleX(-1); }
+[dir=ltr] .link:hover svg{ transform:scaleX(-1) translateX(-3px); }
+.link:hover span{ text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1.5px; }
 
-        /* Language Switcher Fixed Container */
-        .lang-switch-container {
-            width: 100%;
-            display: flex;
-            justify-content: flex-end;
-            height: 32px;
-        }
+/* nav */
+.nav{ position:sticky; top:0; z-index:50; background:var(--sheet); border-bottom:1px solid var(--line); }
+.nav .wrap{ display:flex; align-items:center; gap:48px; height:64px; }
+@media (min-width:768px){ .nav .wrap{ height:88px; } }
+.nav-links{ display:none; gap:32px; }
+.nav-links a{ font-size:var(--t-label); font-weight:500; }
+.nav-links a:hover{ text-decoration:underline; text-underline-offset:8px; }
+.nav-spacer{ flex:1; }
+.nav-actions{ display:flex; align-items:center; gap:16px; }
+.lang{ display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:32px; padding:0 14px; border-radius:var(--r-pill); box-shadow:inset 0 0 0 1.5px rgb(20 23 28 / .28); font-size:14px; font-weight:500; line-height:1; }
+.lang:hover{ background:rgb(20 23 28 / .05); }
+.nav-wa{ display:none; }
+.icon-btn{ display:inline-grid; place-items:center; width:44px; height:44px; border-radius:var(--r-pill); }
+.icon-btn svg{ width:22px; height:22px; }
+.icon-wa{ background:var(--saffron); }
+@media (max-width:1199px){ .nav .wrap{ gap:8px; } .nav-actions{ gap:8px; } }
+@media (min-width:1200px){ .nav-links{ display:flex; } .nav-wa{ display:inline-flex; } .icon-btn{ display:none; } }
+.menu{ border:0; padding:0; margin:0; inset-inline:0; top:0; width:100%; max-width:100%; background:var(--sheet); color:var(--ink); }
+.menu::backdrop{ background:rgb(20 23 28 / .4); }
+.menu-inner{ padding:16px var(--margin) 32px; display:grid; gap:4px; }
+.menu-top{ display:flex; justify-content:space-between; align-items:center; height:48px; margin-bottom:8px; }
+.menu a{ display:block; padding:12px 0; border-top:1px solid var(--line); font-size:var(--t-h3); font-weight:600; }
 
-        html[dir="ltr"] .lang-switch-container {
-            justify-content: flex-start;
-        }
+/* sections */
+section{ padding-block:var(--section); }
+.tint{ background:var(--sheet-tint); }
+.sp-head{ margin-bottom:32px; }
+@media (min-width:768px){ .sp-head{ margin-bottom:48px; } }
+.lead-gap{ margin-top:12px; }
+@media (min-width:768px){ .lead-gap{ margin-top:16px; } }
 
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            color: var(--primary-accent);
-            padding: 5px 12px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            backdrop-filter: blur(10px);
-            transition: all 0.2s ease;
-        }
+/* hero */
+.hero{ padding-top:24px; padding-bottom:var(--section); }
+@media (min-width:768px){ .hero{ padding-top:64px; } }
+.hero .grid{ align-items:center; row-gap:32px; }
+.hero-photo{ order:-1; grid-column:1 / -1; border-radius:50%; width:100%; aspect-ratio:1 / 1; object-fit:cover; background:var(--saffron); }
+.hero-text{ grid-column:1 / -1; }
+.hero-role{ margin-top:4px; }
+.hero-lead{ margin-top:16px; max-width:506px; }
+.hero-ctas{ margin-top:32px; display:flex; flex-direction:column; gap:12px; }
+@media (min-width:768px){ .hero-ctas{ flex-direction:row; flex-wrap:wrap; gap:16px; } .hero-role{ margin-top:8px; } .hero-lead{ margin-top:32px; } }
+@media (min-width:1200px){ .hero-text{ grid-column:1 / 7; grid-row:1; } .hero-photo{ grid-column:7 / 13; grid-row:1; } }
+@media (min-width:1024px) and (max-width:1199px){ .hero-text{ grid-column:1 / 5; grid-row:1; } .hero-photo{ grid-column:5 / 9; grid-row:1; } }
 
-        .lang-btn:hover {
-            background: rgba(255, 222, 77, 0.15);
-            border-color: var(--primary-accent);
-        }
 
-        /* Profile Section */
-        .profile-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            width: 100%;
-        }
+/* proof */
+.proof{ padding-top:0; }
+.rule{ height:1px; background:var(--line); margin-bottom:48px; }
+@media (min-width:768px){ .rule{ margin-bottom:96px; } }
+.stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px var(--gutter); }
+.only-narrow{ display:block; } .only-wide{ display:none; } .only-narrow-flex{ display:flex; } .only-wide-flex{ display:none !important; }
+@media (min-width:768px){ .only-narrow, .only-narrow-flex{ display:none; } .only-wide{ display:block; } .only-wide-flex{ display:inline-flex !important; } }
+.stat{ border-top:2px solid var(--ink); padding:16px 0 24px; }
+.stat .t-body{ margin-top:4px; }
+@media (min-width:768px){ .stat{ padding:24px 0 0; } .stat .t-body{ margin-top:8px; } }
+@media (min-width:1024px){ .stats{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.partners-title{ margin-top:48px; margin-bottom:24px; }
+@media (min-width:768px){ .partners-title{ margin-top:96px; margin-bottom:32px; } }
+.partners{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px var(--gutter); list-style:none; margin:0; padding:0; }
+@media (min-width:768px){ .partners{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--gutter); } }
+.partners img{ width:100%; aspect-ratio:1; border-radius:12px; box-shadow:inset 0 0 0 1px var(--line); outline:1px solid var(--line); outline-offset:-1px; }
+@media (min-width:768px){ .partners img{ border-radius:var(--r-tile); } }
+.partners span{ display:block; margin-top:8px; color:var(--ink-2); }
+@media (min-width:768px){ .partners span{ margin-top:12px; } }
 
-        .avatar-wrapper {
-            position: relative;
-            margin-bottom: 14px;
-        }
+/* work */
+.work-head{ display:flex; flex-direction:column; gap:16px; }
+.work-head .t-lead{ max-width:612px; }
+@media (min-width:768px){ .work-head{ flex-direction:row; align-items:flex-end; justify-content:space-between; gap:24px; } }
+.cards{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gutter); margin-top:48px; list-style:none; padding:0; }
+.card .reel-embed{ display:block; width:100%; height:auto; aspect-ratio:9/16; min-height:520px; border:0; border-radius:var(--r-media); background:var(--surface); }
+.card a{ display:block; }
 
-        .avatar-ring {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, var(--primary-accent), #ff9900);
-            box-shadow: 0 0 20px rgba(255, 222, 77, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.card .t-h3{ margin-top:20px; }
+.card .t-body{ margin-top:4px; color:var(--ink-2); }
+@media (max-width:767px){
+  .work .wrap.cards-wrap{ padding-inline:0; }
+  .cards{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-inline:var(--margin); scroll-padding-inline:var(--margin); margin-top:32px; scrollbar-width:none; }
+  .cards::-webkit-scrollbar{ display:none; }
+  .card{ flex:0 0 240px; scroll-snap-align:start; }
+  .card .t-h3{ margin-top:16px; } .card .t-body{ margin-top:2px; }
+  .work-all{ margin-top:24px; }
+}
+@media (min-width:768px) and (max-width:1199px){ .cards{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center 20%;
-            background-color: #1a1a1a;
-            border: 2px solid var(--bg-color);
-        }
+/* services */
+.svc-lead{ max-width:718px; }
+.panels{ display:grid; gap:16px; }
+@media (min-width:1200px){ .panels{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter); } }
+.panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-tile); padding:24px 24px 8px; }
+@media (min-width:768px){ .panel{ padding:40px 48px 16px; } }
+.panel-head{ margin-bottom:16px; }
+@media (min-width:768px){ .panel-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:24px; } }
+.panel-head .sub{ color:var(--ink-2); }
+@media (min-width:768px){ .panel-head .sub{ font-size:var(--t-label); font-weight:500; line-height:1.5; } }
+.svc{ border-top:1px solid var(--line); padding:24px 0 16px; }
+@media (min-width:768px){ .svc{ padding:32px 0; } }
+.svc .link{ white-space:normal; }
+.svc .t-body{ margin-top:8px; color:var(--ink-2); max-width:516px; }
+.svc .link{ margin-top:8px; }
+@media (min-width:768px){ .svc .t-body{ margin-top:12px; } .svc .link{ margin-top:12px; } }
 
-        .verified-badge {
-            position: absolute;
-            bottom: 4px;
-            right: 6px;
-            background: var(--primary-accent);
-            color: #000;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            border: 2px solid var(--bg-color);
-        }
-        
-        html[dir="ltr"] .verified-badge {
-            right: auto;
-            left: 6px;
-        }
+/* about */
+.about .grid{ row-gap:48px; }
+.story{ grid-column:1 / -1; }
+.timeline{ grid-column:1 / -1; }
+@media (min-width:1200px){ .story{ grid-column:1 / 5; } .timeline{ grid-column:6 / 13; } }
+@media (min-width:768px) and (max-width:1199px){ .story{ grid-column:1 / 4; } .timeline{ grid-column:4 / 9; } }
+.story .t-lead{ margin-top:16px; }
+@media (min-width:768px){ .story .t-lead{ margin-top:24px; } }
+.tl-title{ margin-bottom:24px; }
+@media (min-width:768px){ .tl-title{ margin-bottom:32px; } }
+.tl{ list-style:none; margin:0; padding:0; }
+.tl li{ position:relative; border-inline-start:2px solid var(--line-strong); padding-inline-start:32px; padding-bottom:32px; }
+@media (min-width:768px){ .tl li{ padding-inline-start:40px; padding-bottom:40px; } }
+.tl li::before{ content:""; position:absolute; inset-inline-start:-8px; top:8px; width:14px; height:14px; border-radius:50%; background:var(--ink); }
+.tl .when{ color:var(--ink-2); display:block; margin-bottom:6px; }
+.tl .t-body{ margin-top:6px; color:var(--ink-2); }
 
-        .name {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 6px;
-            letter-spacing: -0.5px;
-        }
+/* bands */
+.band, .saffron{ position:relative; isolation:isolate; overflow:hidden; }
+.band{ background:radial-gradient(60% 90% at 70% 35%, rgb(42 49 60 / .9), rgb(42 49 60 / 0) 100%), var(--band); color:var(--on-band); }
+.saffron{ background:radial-gradient(55% 90% at 20% 15%, rgb(255 213 74 / .85), rgb(255 213 74 / 0)), radial-gradient(50% 80% at 95% 100%, rgb(242 169 0 / .9), rgb(242 169 0 / 0)), var(--saffron); color:var(--on-saffron); }
+[dir=ltr] .band{ background:radial-gradient(60% 90% at 30% 35%, rgb(42 49 60 / .9), rgb(42 49 60 / 0) 100%), var(--band); }
+.band::before, .saffron::before{ content:""; position:absolute; inset:0; z-index:-1; background:url(img/ba91d88c5f.webp) repeat; background-size:128px; mix-blend-mode:overlay; pointer-events:none; }
+.band::before{ opacity:.18; } .saffron::before{ opacity:.12; }
 
-        .badge-title {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 222, 77, 0.1);
-            border: 1px solid rgba(255, 222, 77, 0.3);
-            color: var(--primary-accent);
-            padding: 5px 14px;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-align: center;
-        }
+/* press */
+.press .grid{ row-gap:32px; }
+.press-head, .press-media{ grid-column:1 / -1; }
 
-        .bio {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            max-width: 95%;
-        }
+@media (min-width:768px){ .press .grid{ row-gap:32px; align-items:start; } }
 
-        /* Stats Section */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            width: 100%;
-        }
 
-        .stat-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
-            padding: 12px 6px;
-            text-align: center;
-        }
+.press .lead{ color:var(--on-band-2); margin-top:12px; }
+@media (min-width:768px){ .press .lead{ margin-top:16px; } }
+.press-media img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r-media); }
+.press-media figcaption{ margin-top:8px; color:var(--on-band-2); }
+@media (min-width:768px){ .press-media figcaption{ margin-top:16px; } }
 
-        .stat-icon {
-            font-size: 1.1rem;
-            margin-bottom: 4px;
-        }
+/* contact */
+.contact .grid{ align-items:end; row-gap:48px; }
+.c-main{ grid-column:1 / -1; } .c-side{ grid-column:1 / -1; }
+@media (min-width:1200px){ .c-main{ grid-column:1 / 8; } .c-side{ grid-column:9 / 13; } }
+@media (min-width:768px) and (max-width:1199px){ .c-main{ grid-column:1 / 6; } .c-side{ grid-column:6 / 9; } }
+.c-main .t-lead{ margin-top:12px; max-width:718px; }
+@media (min-width:768px){ .c-main .t-lead{ margin-top:16px; } }
+.c-ctas{ margin-top:24px; display:flex; flex-direction:column; gap:12px; align-items:stretch; }
+@media (min-width:768px){ .c-ctas{ margin-top:40px; flex-direction:row; flex-wrap:wrap; gap:16px; align-items:center; } }
 
-        .stat-icon.insta { color: var(--instagram-color); }
-        .stat-icon.tiktok { color: var(--tiktok-color); }
-        .stat-icon.collab { color: var(--primary-accent); }
+.acc{ display:block; border-top:1px solid rgb(26 20 0 / .2); padding:16px 0; }
+@media (min-width:768px){ .acc{ padding:20px 0; } }
+.acc .t-h3{ margin-top:2px; } .acc:hover .t-h3{ text-decoration:underline; text-underline-offset:6px; }
+.c-side .t-brand{ margin-bottom:8px; } @media (min-width:768px){ .c-side .t-brand{ margin-bottom:16px; } }
 
-        .stat-number {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #fff;
-        }
+/* footer */
+footer{ padding-block:40px; } @media (min-width:768px){ footer{ padding-block:48px; } }
+footer .wrap{ display:flex; flex-direction:column; gap:24px; }
+@media (min-width:768px){ footer .wrap{ flex-direction:row; align-items:center; justify-content:space-between; } }
+footer nav{ display:flex; flex-wrap:wrap; gap:16px; } @media (min-width:768px){ footer nav{ gap:24px; } }
+footer nav a{ color:var(--ink-2); } footer nav a:hover{ color:var(--ink); }
 
-        .stat-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
+/* ===== polish v3 — same identity (saffron + ink + Readex Pro) ===== */
+::selection{ background:var(--saffron); color:var(--on-saffron); }
+/* nav: frosted + shrink state */
+.nav{ background:rgb(246 247 245 / .82); -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px); transition:box-shadow 200ms ease; }
+.nav.is-scrolled{ box-shadow:0 1px 0 var(--line), 0 8px 24px -16px rgb(20 23 28 / .25); }
+.nav-links a{ position:relative; padding-block:6px; }
+.nav-links a:hover{ text-decoration:none; }
+.nav-links a::after{ content:""; position:absolute; inset-inline:0; bottom:0; height:2px; border-radius:2px; background:var(--saffron); transform:scaleX(0); transition:transform 200ms var(--ease); }
+.nav-links a:hover::after, .nav-links a.is-active::after{ transform:scaleX(1); }
+/* section heading accent */
+section:not(.hero) .t-h2::before{ content:""; display:block; width:48px; height:5px; border-radius:3px; background:var(--saffron); margin-bottom:16px; }
+.saffron .t-h2::before{ background:var(--on-saffron) !important; }
+/* hero */
+.hero-photo{ box-shadow:0 0 0 10px var(--sheet), 0 0 0 12px var(--saffron); }
+@media (min-width:768px){ .hero-photo{ box-shadow:0 0 0 14px var(--sheet), 0 0 0 16px var(--saffron); } }
+.hero-role{ color:var(--ink-2); }
+/* stats: saffron accent on the top rule */
+.stat{ position:relative; border-top-color:var(--line-strong); }
+.stat::before{ content:""; position:absolute; top:-2px; inset-inline-start:0; width:56px; height:2px; background:var(--saffron-deep); }
+.stat .t-stat bdi{ letter-spacing:-.01em; }
+/* partners */
+.partners li{ transition:transform 200ms var(--ease); }
+.partners li:hover{ transform:translateY(-4px); }
+.partners img{ background:var(--surface); }
+/* work cards */
+.card .reel-embed{ border:1px solid var(--line); }
+.card{ transition:transform 200ms var(--ease); }
+@media (hover:hover){ .card:hover{ transform:translateY(-4px); } }
+/* services */
+.panel{ transition:border-color 200ms ease, transform 200ms var(--ease); }
+.panel:hover{ border-color:var(--line-strong); }
+.panel-head .t-brand{ display:inline-flex; align-items:center; gap:10px; }
+.panel-head .t-brand::before{ content:""; width:10px; height:10px; border-radius:50%; background:var(--saffron); flex:none; }
+.svc .link{ color:var(--ink); }
+.svc .link svg{ color:var(--saffron-deep); }
+/* timeline */
+.tl li::before{ background:var(--sheet-tint); box-shadow:inset 0 0 0 3px var(--ink); }
+.tl li:first-child::before{ background:var(--saffron); box-shadow:inset 0 0 0 3px var(--ink); }
+.tl li:last-child{ padding-bottom:0; }
+/* press */
+.press-media img{ box-shadow:0 0 0 1px rgb(243 244 242 / .12); }
+/* contact */
+.acc{ transition:padding 200ms var(--ease); }
+.acc:hover{ padding-inline-start:8px; }
+/* footer */
+footer{ border-top:1px solid var(--line); }
+/* reveal on scroll (functional, opt-out under reduced motion) */
+.js .reveal{ opacity:0; transform:translateY(16px); transition:opacity 600ms var(--ease), transform 600ms var(--ease); }
+.js .reveal.in{ opacity:1; transform:none; }
 
-        /* Section Title */
-        .section-title {
-            width: 100%;
-            text-align: start;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-top: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+/* ===== identity v4 "Pulse" overrides ===== */
+body{ background:
+  radial-gradient(900px 600px at 85% -10%, rgb(52 227 196 / .10), transparent 60%),
+  radial-gradient(800px 600px at 0% 30%, rgb(124 140 255 / .08), transparent 60%),
+  var(--sheet); background-attachment:fixed; }
+.tint{ background:linear-gradient(180deg, var(--sheet-tint), var(--sheet)); }
+.nav{ background:rgb(10 14 21 / .7); }
+.nav.is-scrolled{ box-shadow:0 1px 0 var(--line), 0 12px 32px -18px rgb(0 0 0 / .8); }
+.menu{ background:var(--sheet); }
+.menu::backdrop{ background:rgb(0 0 0 / .6); }
+.t-brand{ letter-spacing:.01em; }
+/* buttons */
+.btn-primary{ background:linear-gradient(135deg, var(--saffron-light), var(--saffron) 45%, var(--saffron-deep)); color:var(--on-saffron); box-shadow:0 8px 24px -10px rgb(52 227 196 / .6); }
+.btn-primary:hover{ background:linear-gradient(135deg, #A6FAEA, var(--saffron-light) 45%, var(--saffron)); }
+.btn-primary svg path, .icon-wa svg path, .btn-dark svg path{ fill:currentColor; }
+.btn-secondary, .lang{ box-shadow:inset 0 0 0 1.5px rgb(237 241 247 / .22); color:var(--ink); }
+.btn-secondary:hover, .lang:hover{ background:rgb(237 241 247 / .06); }
+.icon-wa{ background:var(--saffron); color:var(--on-saffron); }
+/* hero */
+.t-display{ background:linear-gradient(100deg, var(--ink) 30%, var(--saffron) 75%, var(--indigo)); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-.01em; }
+.hero-photo{ background:radial-gradient(circle at 30% 30%, var(--saffron-deep), #10303A 70%); box-shadow:0 0 0 10px var(--sheet), 0 0 0 11px rgb(52 227 196 / .7), 0 0 80px 10px rgb(52 227 196 / .18); }
+@media (min-width:768px){ .hero-photo{ box-shadow:0 0 0 14px var(--sheet), 0 0 0 15px rgb(52 227 196 / .7), 0 0 120px 20px rgb(52 227 196 / .18); } }
+/* ECG divider */
+.rule{ height:48px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cpath d='M0 24h90l8-10 8 10h8l6-22 8 44 6-22h10l6-6 6 6h84' fill='none' stroke='%2334E3C4' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") repeat-x center / 240px 48px;
+  -webkit-mask:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+/* stats */
+.stat{ border-top:1px solid var(--line-strong); }
+.stat::before{ height:2px; width:64px; background:linear-gradient(90deg, var(--saffron), var(--indigo)); box-shadow:0 0 12px rgb(52 227 196 / .6); }
+[dir=rtl] .stat::before{ background:linear-gradient(270deg, var(--saffron), var(--indigo)); }
+.t-stat{ font-family:var(--num); font-weight:600; letter-spacing:-.02em; }
+.t-stat bdi{ background:linear-gradient(180deg, var(--ink), #B9C4D6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* partners */
+.partners img{ background:#fff; outline:0; box-shadow:0 0 0 1px var(--line-strong); }
+/* cards + panels: glass */
+.card .reel-embed{ background:var(--surface); border-color:var(--line-strong); }
+.panel{ background:linear-gradient(180deg, rgb(255 255 255 / .035), rgb(255 255 255 / .01)), var(--surface); border-color:var(--line); }
+.panel:hover{ border-color:rgb(52 227 196 / .35); }
+.svc .link svg{ color:var(--saffron); }
+.svc .link span{ color:var(--saffron-light); }
+/* timeline */
+.tl li{ border-inline-start-color:var(--line-strong); }
+.tl li::before{ background:var(--sheet); box-shadow:inset 0 0 0 2px var(--saffron); }
+.tl li:first-child::before{ background:var(--saffron); box-shadow:0 0 0 4px rgb(52 227 196 / .2), 0 0 16px rgb(52 227 196 / .7); }
+.tl .when{ font-family:var(--num); color:var(--saffron); }
+/* press band */
+.band{ background:radial-gradient(60% 90% at 70% 35%, rgb(22 32 51 / .95), rgb(22 32 51 / 0)), var(--band); }
+.band::before, .saffron::before{ opacity:.05; }
+/* contact: dark gradient panel instead of flat yellow */
+.saffron{ background:
+  radial-gradient(60% 100% at 15% 0%, rgb(52 227 196 / .28), transparent 70%),
+  radial-gradient(60% 100% at 100% 100%, rgb(124 140 255 / .25), transparent 70%),
+  #0B1622; color:var(--ink); border-block:1px solid var(--line); }
+.saffron .t-h2::before{ background:var(--saffron) !important; }
+.saffron .btn-dark{ background:linear-gradient(135deg, var(--saffron-light), var(--saffron) 45%, var(--saffron-deep)); color:var(--on-saffron); box-shadow:0 8px 24px -10px rgb(52 227 196 / .6); }
+.saffron .btn-dark:hover{ filter:brightness(1.06); }
+.saffron .btn-secondary{ box-shadow:inset 0 0 0 1.5px rgb(237 241 247 / .25); color:var(--ink); }
+.saffron :focus-visible{ outline-color:var(--ink); }
+.acc{ border-top-color:var(--line-strong); }
+.acc .t-body{ color:var(--ink-2); }
+.acc:hover .t-h3{ color:var(--saffron); text-decoration:none; }
+.card .reel-embed{ background:#fff; }
+.reel-link{ margin-top:4px; color:var(--saffron-light); }
+.reel-link svg{ color:var(--saffron); }
+::selection{ background:var(--saffron); color:var(--on-saffron); }
+/* why + steps */
+.why{ margin-top:64px; display:grid; gap:24px; }
+@media (min-width:768px){ .why{ margin-top:96px; gap:32px; } }
+.why-list{ list-style:none; margin:0 0 24px; padding:0; display:grid; gap:var(--gutter); }
+@media (min-width:1024px){ .why-list{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.why-list li{ border:1px solid var(--line); border-radius:var(--r-tile); padding:24px; background:linear-gradient(180deg, rgb(255 255 255 / .03), transparent), var(--surface); }
+.why-n{ display:block; font-family:var(--num); font-weight:600; color:var(--saffron); margin-bottom:12px; }
+.why-list .t-body{ margin-top:8px; }
+.steps{ list-style:none; margin:0; padding:0; display:grid; gap:var(--gutter); counter-reset:s; }
+@media (min-width:1024px){ .steps{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.steps li{ display:flex; gap:16px; align-items:flex-start; }
+.step-n{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-family:var(--num); font-weight:700; background:var(--saffron); color:var(--on-saffron); box-shadow:0 0 0 6px rgb(52 227 196 / .15); }
+.steps .t-body{ margin-top:4px; }/* reel covers */
+.reel-cover{ position:relative; display:block; width:100%; aspect-ratio:9/16; border-radius:var(--r-media); overflow:hidden; border:1px solid var(--line-strong);
+  background:radial-gradient(80% 60% at 20% 10%, rgb(52 227 196 / .45), transparent 70%), radial-gradient(80% 60% at 90% 95%, rgb(124 140 255 / .45), transparent 70%), var(--surface);
+  background-size:cover; background-position:center; transition:transform 250ms var(--ease), border-color 200ms ease; }
+.reel-cover::before{ content:""; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cpath d='M0 24h90l8-10 8 10h8l6-22 8 44 6-22h10l6-6 6 6h84' fill='none' stroke='%2334E3C4' stroke-width='2' stroke-linejoin='round' opacity='.6'/%3E%3C/svg%3E") repeat-x center / 240px 48px; }
+.reel-cover::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, rgb(6 10 16 / .75)); }
+.reel-cover:hover{ border-color:rgb(52 227 196 / .6); }
+.rc-play{ position:absolute; z-index:1; top:50%; left:50%; translate:-50% -50%; width:68px; height:68px; border-radius:50%; display:grid; place-items:center;
+  background:var(--saffron); color:var(--on-saffron); box-shadow:0 0 0 10px rgb(52 227 196 / .18), 0 0 40px rgb(52 227 196 / .6); transition:scale 200ms var(--ease); }
+.rc-play svg{ width:30px; height:30px; margin-inline-start:4px; }
+[dir=rtl] .rc-play svg{ margin-inline-start:0; margin-inline-end:4px; }
+.reel-cover:hover .rc-play{ scale:1.08; }
+.rc-num{ position:absolute; z-index:1; top:16px; inset-inline-start:18px; font-family:var(--num); font-weight:600; font-size:28px; color:var(--ink); opacity:.85; }
+.rc-tag{ position:absolute; z-index:1; bottom:16px; inset-inline-start:18px; font-family:var(--num); font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron-light); }
+.reel-cover.c1{ background-image:url(img/41b7f69173.jpg); }
+.reel-cover.c2{ background-image:url(img/de0d3df5d9.jpg); }
+.reel-cover.c3{ background-image:url(img/8f34735fe4.jpg); }
+.reel-cover.c4{ background-image:url(img/04179d47fd.jpg); }
+.reel-cover.c5{ background-image:url(img/07be974b54.jpg); }
+.reel-cover[class*=' c']::before, .reel-cover[class*=' e']::before{ display:none; }
+.reel-cover.e1{ background-image:url(img/1c05a69068.jpg); }
+.reel-cover.e2{ background-image:url(img/e02ba73428.jpg); }
+.reel-cover.e3{ background-image:url(img/f29eb2c6be.jpg); }
+.reel-cover.e4{ background-image:url(img/bb8ebae47d.jpg); }
+.reel-cover.e5{ background-image:url(img/33503d5a29.jpg); }
+.reel-cover.e6{ background-image:url(img/ddba6135dc.jpg); }
+.reel-cover.e7{ background-image:url(img/b500095048.jpg); }
 
-        .section-title i {
-            color: var(--primary-accent);
-        }
 
-        /* Collaborations Slider Section - Fixed True Infinite Loop */
-        .partners-section {
-            width: 100%;
-            overflow: hidden;
-            position: relative;
-            padding: 10px 0;
-        }
-
-        .partners-section::before,
-        .partners-section::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 25px;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .partners-section::before {
-            left: 0;
-            background: linear-gradient(to right, var(--bg-color), transparent);
-        }
-
-        .partners-section::after {
-            right: 0;
-            background: linear-gradient(to left, var(--bg-color), transparent);
-        }
-
-        .partners-track {
-            display: flex;
-            gap: 14px;
-            width: max-content;
-            animation: scrollPartners 22s linear infinite;
-        }
-
-        .partners-track:hover {
-            animation-play-state: paused;
-        }
-
-        .partner-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            border-radius: 18px;
-            padding: 14px;
-            width: 155px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 10px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-        }
-
-        .partner-logo-wrap {
-            width: 90px;
-            height: 90px;
-            border-radius: 14px;
-            background: #fff;
-            padding: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .partner-logo {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 10px;
-        }
-
-        .partner-name {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        /* تصحيح اتجاه وشروط الانزلاق اللانهائي المنسجم */
-        html[dir="rtl"] .partners-track {
-            animation: scrollPartnersRTL 22s linear infinite;
-        }
-
-        html[dir="ltr"] .partners-track {
-            animation: scrollPartnersLTR 22s linear infinite;
-        }
-
-        @keyframes scrollPartnersRTL {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(calc(50% + 7px));
-            }
-        }
-
-        @keyframes scrollPartnersLTR {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(calc(-50% - 7px));
-            }
-        }
-
-        /* Links List */
-        .links-list {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .link-item {
-            width: 100%;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            color: #fff;
-            backdrop-filter: blur(12px);
-        }
-
-        .link-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .link-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .link-icon.insta { color: var(--instagram-color); }
-        .link-icon.tiktok { color: var(--tiktok-color); }
-
-        .link-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-align: start;
-        }
-
-        .link-handle {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            text-align: start;
-        }
-
-        .link-arrow {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        html[dir="rtl"] .link-arrow {
-            transform: rotate(0deg);
-        }
-
-        html[dir="ltr"] .link-arrow {
-            transform: rotate(180deg);
-        }
-
-        /* Commercial / WhatsApp Card */
-        .ad-card {
-            width: 100%;
-            background: linear-gradient(135deg, rgba(37, 211, 102, 0.12), rgba(22, 27, 34, 0.8));
-            border: 1px solid rgba(37, 211, 102, 0.3);
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            backdrop-filter: blur(12px);
-        }
-
-        .ad-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .ad-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .ad-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: rgba(37, 211, 102, 0.2);
-            color: var(--whatsapp-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-        }
-
-        .ad-text h3 {
-            font-size: 0.92rem;
-            color: #fff;
-            font-weight: 700;
-            text-align: start;
-        }
-
-        .ad-actions {
-            display: flex;
-            gap: 8px;
-            width: 100%;
-        }
-
-        .btn-whatsapp {
-            flex: 2;
-            background: var(--whatsapp-color);
-            color: #000;
-            text-decoration: none;
-            padding: 10px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-copy {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-accent);
-            color: #000;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-            transition: bottom 0.3s ease;
-            z-index: 1000;
-        }
-
-        .toast.show {
-            bottom: 25px;
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 10px;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            text-align: center;
-        }
-    /* Restored earlier dark profile design */
-:root{--bg-color:#08151c;--card-bg:rgba(14,34,43,.82);--border-color:rgba(121,213,203,.16);--primary-accent:#73dfcb;--text-main:#eef8f5;--text-muted:#92a9ad;--whatsapp-color:#35d39a}
-body{padding:22px 18px 50px;background-color:#07141b;background-image:radial-gradient(ellipse at 17% 12%,rgba(36,141,139,.17),transparent 38%),radial-gradient(ellipse at 86% 72%,rgba(38,107,145,.12),transparent 40%),linear-gradient(145deg,#07141b,#0a2028 58%,#07151b);color:var(--text-main)}
-.container{max-width:1080px;gap:22px}.lang-btn{color:#b7f3e5;border-color:rgba(115,223,203,.25);background:rgba(14,39,46,.8)}.profile-card{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:start;text-align:start;min-height:420px;padding:38px 42px;border:1px solid rgba(147,224,214,.16);border-radius:27px;background:linear-gradient(125deg,rgba(14,39,47,.96),rgba(8,24,32,.91));box-shadow:0 25px 70px rgba(0,0,0,.26);direction:ltr;position:relative;overflow:hidden}.profile-card:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(71,211,190,.09),transparent 53%);pointer-events:none}.device-art{grid-column:1;grid-row:1/5;position:relative;width:100%;height:365px;display:grid;place-items:center;perspective:1000px;isolation:isolate}.scene-glow{position:absolute;width:70%;height:52%;border-radius:50%;background:rgba(58,211,189,.17);filter:blur(65px)}.scene-ring{position:absolute;width:100%;height:65%;border:1px solid rgba(125,225,211,.17);border-radius:50%;transform:rotate(-25deg);animation:spin 28s linear infinite}.scene-ring-two{width:84%;height:53%;border-style:dashed;opacity:.6;animation-direction:reverse}.monitor-svg{width:min(460px,112%);height:auto;position:relative;z-index:2;filter:drop-shadow(0 25px 25px rgba(0,0,0,.32));animation:softFloat 7s ease-in-out infinite;transform:perspective(1000px) rotateY(-8deg)}.svg-ecg{stroke-dasharray:720;stroke-dashoffset:720;animation:ecg 2.7s linear infinite;filter:drop-shadow(0 0 4px rgba(117,255,192,.7))}.device-label{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;padding:9px 12px;border:1px solid rgba(157,225,216,.16);border-radius:10px;background:rgba(9,30,37,.88);color:#c5dfda;font-size:8px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.2)}.device-label i{color:#75dfca}.device-a{right:-2%;top:17%}.device-b{left:-2%;bottom:15%}.hero-kicker{grid-column:2;grid-row:1;display:flex;align-items:center;gap:9px;color:#94b4b1;font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:13px}.kicker-dot{width:6px;height:6px;border-radius:50%;background:#76e5ce;box-shadow:0 0 10px #76e5ce}.avatar-wrapper{grid-column:2;grid-row:2;margin:0 0 13px}.avatar-ring{width:62px;height:62px;padding:2px;background:linear-gradient(135deg,#73dfcb,#578fb0);box-shadow:0 0 0 5px rgba(115,223,203,.07)}.name{grid-column:2;grid-row:3;font-size:clamp(2.1rem,4vw,3.4rem);line-height:1.2;margin:0 0 12px;color:#f4faf7}.badge-title{grid-column:2;grid-row:4;align-self:start;background:rgba(115,223,203,.1);border-color:rgba(115,223,203,.24);color:#98efdd;margin:0 0 13px}.bio{grid-column:2;grid-row:5;font-size:.9rem;line-height:1.9;color:#a7bec0;max-width:440px}
-.stats-grid{gap:12px}.stat-card,.partner-card,.link-item{background:linear-gradient(145deg,rgba(15,40,48,.92),rgba(9,26,34,.93));border-color:rgba(137,210,202,.14);box-shadow:0 8px 24px rgba(0,0,0,.14)}.stat-card{padding:15px 8px;border-radius:16px}.stat-number{color:#f2faf7}.stat-label{color:#9ab0b2}.stat-icon.collab,.section-title i{color:#73dfcb}.section-title{color:#a7babc;font-size:.9rem}.section-title i{margin-inline-end:4px}.partners-section{padding:7px 0 13px}.partner-card{border-radius:16px}.partner-logo-wrap{background:#fff}.link-item{border-radius:15px}.link-title{color:#edf7f3}.link-handle{color:#91a9ac}.ad-card{background:linear-gradient(135deg,rgba(34,122,95,.15),rgba(11,32,40,.92));border-color:rgba(54,209,154,.25)}.toast{background:#73dfcb;color:#08201d}
-.expertise-intro{color:#9aafb1;font-size:.82rem;line-height:1.8;margin:-8px 0 15px}.expertise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.expertise-card{padding:17px;border:1px solid rgba(139,211,202,.14);border-radius:15px;background:linear-gradient(145deg,rgba(16,43,51,.9),rgba(9,27,35,.93));min-height:160px;transition:transform .25s,border-color .25s}.expertise-card:hover{transform:translateY(-3px);border-color:rgba(115,223,203,.4)}.expertise-icon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;color:#79dfcc;background:rgba(115,223,203,.1)}.expertise-card h3{margin:11px 0 4px;font-size:.84rem;color:#eff9f6}.expertise-card p{margin:0;font-size:.72rem;line-height:1.8;color:#9bb3b4}
-@keyframes ecg{to{stroke-dashoffset:0}}@keyframes softFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}@keyframes spin{to{rotate:360deg}}
-@media(max-width:760px){body{padding:15px 13px 36px}.container{gap:16px}.profile-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 20px 24px;min-height:unset;border-radius:23px;direction:rtl}.device-art{order:-1;height:300px;width:100%;margin-bottom:5px}.monitor-svg{width:min(390px,106%)}.device-a{top:12%;right:0}.device-b{bottom:11%;left:0;font-size:7px}.hero-kicker{order:0;font-size:7px;margin:0 0 12px}.avatar-wrapper{order:1;margin-bottom:10px}.avatar-ring{width:54px;height:54px}.name{order:2;font-size:1.7rem;margin-bottom:10px}.badge-title{order:3;font-size:.69rem;margin-bottom:10px}.bio{order:4;font-size:.82rem;line-height:1.8}.expertise-grid{gap:8px}.expertise-card{min-height:165px;padding:13px}.expertise-card h3{font-size:.75rem}.expertise-card p{font-size:.65rem}.stats-grid{gap:7px}.stat-card{padding:12px 4px}.stat-label{font-size:.58rem}.partners-track{gap:11px}.partner-card{width:140px}.partner-logo-wrap{width:78px;height:78px}}
-@media(max-width:390px){.device-art{height:265px}.expertise-grid{grid-template-columns:1fr}.expertise-card{min-height:135px}}
-@media(prefers-reduced-motion:reduce){.monitor-svg,.scene-ring,.svg-ecg{animation:none!important}}
-/* Previous patient-monitor silhouette */
-.device-art{transform:translate3d(0,var(--y,0),0) rotateY(var(--r,0deg));transition:none}.monitor-unit{position:relative;z-index:2;width:min(455px,98%);height:325px;padding:15px 16px 17px;border:1px solid rgba(225,251,244,.3);border-radius:23px;background:linear-gradient(145deg,#536d71 0%,#243c43 13%,#10252d 58%,#0b1c24 100%);box-shadow:0 32px 65px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.23),inset 0 -5px 15px rgba(0,0,0,.45);transform:perspective(1000px) rotateY(-9deg) rotateX(2deg);animation:oldDeviceFloat 6s ease-in-out infinite}.monitor-top{height:25px;display:flex;justify-content:space-between;align-items:center;padding:0 4px 7px;color:#a9c6c0;font:800 8px Arial,sans-serif;letter-spacing:1.6px}.monitor-brand{font-size:10px;color:#e5f2ed}.monitor-brand span{color:#73dfcb}.monitor-live{font-size:7px;color:#82edc5;letter-spacing:1px}.monitor-live i{font-size:5px;margin-inline-end:4px;animation:deviceBlink 1.4s infinite}.monitor-screen{position:relative;height:220px;padding:13px 14px;border:1px solid rgba(112,231,194,.25);border-radius:10px;background:linear-gradient(145deg,#071619,#0b2528 62%,#07191d);box-shadow:inset 0 3px 19px rgba(0,0,0,.8),0 0 22px rgba(57,215,181,.055);overflow:hidden}.screen-meta{display:flex;justify-content:space-between;align-items:center;color:#80aaa0;font:700 8px Arial,sans-serif;letter-spacing:1px}.screen-meta>span:last-child{font-size:26px;color:#91ffd3;text-shadow:0 0 12px rgba(117,255,209,.22)}.screen-meta small{font-size:7px;color:#76a79a}.ecg{width:100%;height:105px;margin-top:8px;overflow:visible}.ecg-grid{fill:none;stroke:rgba(110,231,196,.12);stroke-width:.7}.ecg-line{fill:none;stroke:#7cffc1;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:620;stroke-dashoffset:620;filter:drop-shadow(0 0 4px rgba(117,255,192,.72));animation:oldEcg 2.8s linear infinite}.screen-foot{display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(120,219,192,.16);color:#78a39b;font:700 7px Arial,sans-serif;letter-spacing:.5px}.screen-foot b{display:inline-block;margin-inline-start:3px;color:#d3fff0;font:500 16px Arial,sans-serif}.screen-foot small{font-size:7px;color:#81aaa0}.monitor-controls{height:43px;display:flex;align-items:center;gap:9px;padding:7px 4px}.control-knob{width:22px;height:22px;border:3px solid #788e8b;border-radius:50%;background:radial-gradient(circle,#39565a 0 34%,#13272e 38% 67%,#607d7b 71%);box-shadow:0 2px 5px #061319}.control-key{width:23px;height:9px;border:1px solid #718986;border-radius:3px;background:linear-gradient(#405b5e,#1d353b)}.control-speaker{margin-inline-start:auto;color:#526b6c;font:8px Arial,sans-serif;letter-spacing:2px}.monitor-stand{position:absolute;z-index:-1;left:42%;bottom:-32px;width:42px;height:36px;background:linear-gradient(90deg,#1c3036,#8da09c 30%,#283c42 70%,#13262d);clip-path:polygon(21% 0,79% 0,100% 100%,0 100%)}.monitor-base{position:absolute;left:31%;bottom:-37px;width:38%;height:8px;border-radius:50%;background:linear-gradient(#879a94,#263b40 60%,#0a1c22);box-shadow:0 8px 14px rgba(0,0,0,.38)}.device-label{z-index:4}.device-a{top:14%;right:-3%}.device-b{bottom:12%;left:-3%}.device-code{display:none}
-@keyframes oldEcg{to{stroke-dashoffset:0}}@keyframes oldDeviceFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}@keyframes deviceBlink{50%{opacity:.25}}
-@media(max-width:760px){.device-art{height:300px}.monitor-unit{width:min(390px,96%);height:270px;padding:12px 12px 14px}.monitor-screen{height:177px;padding:10px}.screen-meta>span:last-child{font-size:22px}.ecg{height:78px;margin-top:6px}.screen-foot{padding-top:6px}.screen-foot b{font-size:13px}.monitor-controls{height:35px;padding-top:5px}.control-knob{width:18px;height:18px}.control-key{width:18px;height:7px}.device-a{top:9%;right:-1%}.device-b{bottom:8%;left:-1%}}
-@media(prefers-reduced-motion:reduce){.monitor-unit,.ecg-line{animation:none!important}}
-.profile-card .hero-kicker,.profile-card .name,.profile-card .badge-title,.profile-card .bio{direction:rtl;text-align:right}.profile-card .hero-kicker,.profile-card .avatar-wrapper,.profile-card .name,.profile-card .badge-title,.profile-card .bio{position:relative;z-index:1}
-@media(max-width:760px){.profile-card .hero-kicker{order:-1;text-align:center}.profile-card .device-art{order:0}.profile-card .avatar-wrapper{order:1}.profile-card .name{order:2;text-align:center}.profile-card .badge-title{order:3}.profile-card .bio{order:4;text-align:center}}
-.avatar-wrapper{margin-bottom:18px}.avatar-ring{width:104px;height:104px;padding:3px;box-shadow:0 0 0 7px rgba(115,223,203,.1),0 12px 30px rgba(0,0,0,.28)}.profile-img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%}.verified-badge{width:24px;height:24px;font-size:11px}
-@media(max-width:760px){.avatar-wrapper{margin-bottom:12px}.avatar-ring{width:82px;height:82px;padding:2px;box-shadow:0 0 0 5px rgba(115,223,203,.1)}}
-.profile-card .badge-title{grid-column:2;justify-self:center;align-self:center;text-align:center;margin-inline:auto}
-.expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:760px){.expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:390px){.expertise-grid{grid-template-columns:1fr}}
-/* Desktop profile alignment: keep the monitor and profile in separate lanes */
-.container{width:min(1080px,calc(100vw - 48px));max-width:1080px;align-items:stretch}
-.profile-card{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;align-content:center;align-items:center;justify-items:stretch;column-gap:36px;row-gap:10px;min-height:430px;padding:34px 38px}
-.profile-card .device-art{grid-column:1;grid-row:1/6;min-width:0;width:100%;height:365px;justify-self:stretch}
-.profile-card .hero-kicker{grid-column:2;grid-row:1;justify-self:end;margin:0 0 4px;text-align:right}
-.profile-card .avatar-wrapper{grid-column:2;grid-row:2;justify-self:end;margin:0}
-.profile-card .name{grid-column:2;grid-row:3;justify-self:stretch;margin:0;text-align:right;font-size:clamp(2.2rem,4vw,3.25rem);line-height:1.18}
-.profile-card .badge-title{grid-column:2;grid-row:4;justify-self:center;align-self:center;margin:3px auto;text-align:center;white-space:normal}
-.profile-card .bio{grid-column:2;grid-row:5;justify-self:stretch;margin:2px 0 0;text-align:right;max-width:100%;line-height:1.85}
-.device-a{top:8%;right:4%}.device-b{bottom:8%;left:4%}
-@media(max-width:900px){.profile-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px 24px;min-height:0;text-align:center;direction:rtl}.profile-card .device-art{order:0;height:340px;max-width:520px;margin:0 auto 3px}.profile-card .hero-kicker{order:-1;margin:0 0 4px;text-align:center}.profile-card .avatar-wrapper{order:1;margin:0}.profile-card .name{order:2;text-align:center;margin:0}.profile-card .badge-title{order:3;align-self:center;margin:0 auto;text-align:center}.profile-card .bio{order:4;text-align:center;margin:0;max-width:620px}}
-@media(max-width:760px){.container{width:calc(100vw - 26px)}.profile-card{gap:9px;padding:16px 18px 22px}.profile-card .device-art{height:300px}.profile-card .name{font-size:1.7rem}}
-.profile-card .badge-title{justify-self:end;align-self:center;width:max-content;max-width:100%;margin:2px 0;padding:5px 12px;font-size:.72rem;line-height:1.55;letter-spacing:0;text-align:right}
-@media(max-width:900px){.profile-card .badge-title{align-self:center;margin:0 auto;text-align:center}}
-.profile-card .badge-title{font-size:.78rem;padding:6px 13px}
-@media(max-width:760px){.profile-card .badge-title{font-size:.72rem;padding:5px 11px}}
-.expertise-intro{margin:6px 0 15px}
-.expertise-grid{margin-top:20px}
-/* Warm yellow accent sampled to echo the portrait background */
-:root{--primary-accent:#f5c542;--border-color:rgba(245,197,66,.22)}
-body{background-image:radial-gradient(ellipse at 17% 12%,rgba(193,145,35,.14),transparent 38%),radial-gradient(ellipse at 86% 72%,rgba(88,82,47,.1),transparent 40%),linear-gradient(145deg,#07141b,#171f25 58%,#10171b)}
-.lang-btn{color:#f8dc88;border-color:rgba(245,197,66,.3)}.lang-btn:hover{background:rgba(245,197,66,.12);border-color:#f5c542}
-.kicker-dot{background:#f5c542;box-shadow:0 0 11px rgba(245,197,66,.8)}.hero-kicker{color:#e7ca7a}.avatar-ring{background:linear-gradient(135deg,#ffe27a,#edb82f);box-shadow:0 0 0 7px rgba(245,197,66,.12),0 12px 30px rgba(0,0,0,.28)}.verified-badge{background:#f5c542;color:#101820}
-.badge-title{background:rgba(245,197,66,.1);border-color:rgba(245,197,66,.34);color:#f7d879}.badge-title i{color:#f5c542}.section-title i,.expertise-icon{color:#f5c542}.expertise-icon{background:rgba(245,197,66,.11);border:1px solid rgba(245,197,66,.16)}.expertise-card:hover{border-color:rgba(245,197,66,.38)}
-.scene-glow{background:rgba(219,173,58,.13)}.scene-ring{border-color:rgba(245,197,66,.15)}.scene-ring:before{background:#f5c542;box-shadow:0 0 16px 4px rgba(245,197,66,.42)}.monitor-live{color:#f8d978}.monitor-live i{color:#f5c542}.monitor-brand span{color:#f5c542}.ecg-line{stroke:#f7d365;filter:drop-shadow(0 0 4px rgba(255,211,89,.72))}.screen-meta>span:last-child{color:#ffdc78;text-shadow:0 0 12px rgba(255,210,91,.22)}.screen-foot b{color:#ffe59b}.device-label{border-color:rgba(245,197,66,.2)}.device-label i{color:#f5c542}
-.stat-icon.collab{color:#f5c542}.toast{background:#f5c542;color:#171c1e}.float-chip i{color:#f5c542}.caption-dot{background:#f5c542;box-shadow:0 0 9px #f5c542}
-.expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:900px){.expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:390px){.expertise-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition:none !important; scroll-behavior:auto !important; } .js .reveal{ opacity:1; transform:none; } }
 </style>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+  const nav=document.querySelector('.nav');
+  const onS=()=>nav&&nav.classList.toggle('is-scrolled',scrollY>8); onS(); addEventListener('scroll',onS,{passive:true});
+  const els=document.querySelectorAll('.sp-head,.stat,.partners li,.card,.panel,.tl li,.press-media,.c-main,.c-side,.work-head,.story');
+  if(!('IntersectionObserver' in window)){ return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach((el,i)=>{ el.classList.add('reveal'); el.style.transitionDelay=((i%4)*60)+'ms'; io.observe(el); });
+  const links=[...document.querySelectorAll('.nav-links a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{ const s=document.querySelector(a.getAttribute('href')); s&&so.observe(s); });
+});
+</script>
 </head>
 <body>
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="t-brand" data-i="name">حسن فراس</a>
+    <nav class="nav-links" aria-label="الأقسام" data-i-aria="navAria">
+      <a href="#work" data-i="nWork">الأعمال</a><a href="#services" data-i="nSvc">الخدمات</a><a href="#about" data-i="nAbout">عنّي</a><a href="#press" data-i="nPress">الإعلام</a><a href="#contact" data-i="nContact">تواصل</a>
+    </nav>
+    <span class="nav-spacer"></span>
+    <div class="nav-actions">
+      <button class="lang" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
+      <a class="btn btn-primary nav-wa" href="https://wa.me/9647835552957" target="_blank" rel="noopener"><span data-i="waShort">واتساب</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A1400" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <a class="icon-btn icon-wa" href="https://wa.me/9647835552957" target="_blank" rel="noopener" aria-label="واتساب" data-i-aria="waShort"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A1400" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="القائمة" data-i-aria="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#14171C" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="القائمة">
+  <div class="menu-inner">
+    <div class="menu-top"><span class="t-brand" data-i="name">حسن فراس</span><button class="icon-btn" id="menuClose" style="display:inline-grid" type="button" aria-label="إغلاق" data-i-aria="close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#14171C" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <a href="#work" data-i="nWork">الأعمال</a><a href="#services" data-i="nSvc">الخدمات</a><a href="#about" data-i="nAbout">عنّي</a><a href="#press" data-i="nPress">الإعلام</a><a href="#contact" data-i="nContact">تواصل</a>
+  </div>
+</dialog>
 
-    <div class="container">
+<main id="top">
+<!-- 01 HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap grid">
+    <div class="hero-text">
+      <h1 id="h-hero" class="t-display" data-i="name">حسن فراس</h1>
+      <p class="t-h3 c2 hero-role" data-i="role">مهندس أجهزة طبية · صانع محتوى للشركات</p>
+      <p class="t-lead c2 hero-lead" data-i="heroLead">محتوى يعرّف بأجهزتك ويقرّب شركتك من جمهورها: تصوير UGC، وتصوير الأجهزة الطبية، وتغطية المؤتمرات والمعارض، من مهندس يفهم المنتج قبل أن يصوّره.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%86%D8%AD%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20___%20%D9%88%D9%86%D8%B1%D9%8A%D8%AF%20___%20(%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%20UGC%20%2F%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%B7%D8%A8%D9%8A%20%2F%20%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D9%85%D8%A4%D8%AA%D9%85%D8%B1%20%D8%A3%D9%88%20%D9%85%D8%B9%D8%B1%D8%B6)" target="_blank" rel="noopener"><span data-i="ctaWa">احجز تصويراً لشركتك</span></a>
+        <a class="btn btn-secondary" href="#work"><span data-i="ctaWork">شاهد الأعمال</span></a>
+      </div>
+    </div>
+    <img class="hero-photo" src="img/8f8516054e.webp" width="1224" height="1188" alt="صورة حسن فراس" data-i-alt="altHassan" fetchpriority="high">
+  </div>
+</section>
 
-        <!-- Language Switcher Button -->
-        <div class="lang-switch-container">
-            <button class="lang-btn" onclick="toggleLanguage()">
-                <i class="fa-solid fa-globe"></i> <span id="lang-btn-text">English</span>
-            </button>
-        </div>
+<!-- 02 PROOF -->
+<section class="proof" aria-labelledby="h-proof">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2 id="h-proof" class="t-h2 sp-head" data-i="proofH">الأثر الرقمي والتعاونات</h2>
+    <div class="stats">
+      <div class="stat"><p class="t-stat"><bdi>9M+</bdi></p><p class="t-body c2" data-i="s1">زيارة على تيك توك</p></div>
+      <div class="stat"><p class="t-stat"><bdi>1M+</bdi></p><p class="t-body c2" data-i="s2">زيارة على إنستغرام</p></div>
+      <div class="stat"><p class="t-stat"><bdi>6+</bdi></p><p class="t-body c2" data-i="s4">تعاونات تجارية</p></div>
+    </div>
+    <h3 class="t-h3 partners-title" data-i="partnersH">التعاونات والشراكات الاستراتيجية</h3>
+    <ul class="partners">
+      <li><img src="img/4aeadb8775.webp" width="256" height="256" alt="Health Expo Iraq" loading="lazy"><span class="t-meta"><bdi>Health Expo Iraq</bdi></span></li>
+      <li><img src="img/935ff4b444.webp" width="320" height="320" alt="مشروع مثقف ET" loading="lazy"><span class="t-meta" data-i="p2">مشروع مثقف ET</span></li>
+      <li><img src="img/b1fe720d7a.webp" width="320" height="320" alt="HEPIQ" loading="lazy"><span class="t-meta" data-i="p3">منصة التعليم العالي HEPIQ</span></li>
+      <li><img src="img/3a381042ad.webp" width="320" height="320" alt="رابطة رواد هندسة الطب الحياتي" loading="lazy"><span class="t-meta" data-i="p4">رابطة رواد هندسة الطب الحياتي</span></li>
+      <li><img src="img/abdafe3caa.webp" width="320" height="320" alt="زوين للكتب الهندسية" loading="lazy"><span class="t-meta" data-i="p5">زوين للكتب الهندسية</span></li>
+      <li><img src="img/e28beb9d5f.webp" width="320" height="320" alt="QI كي كارد" loading="lazy"><span class="t-meta" data-i="p6">شركة كي كارد (QI)</span></li>
+    </ul>
+  </div>
+</section>
 
-        <!-- Profile Section -->
-        <div class="profile-card">
-            <div class="hero-kicker"><span class="kicker-dot"></span><span>BIOMEDICAL ENGINEERING</span></div>
-            <div class="device-art" aria-label="Medical patient monitor"><div class="scene-glow"></div><div class="scene-ring"></div><div class="scene-ring scene-ring-two"></div><div class="monitor-unit">
- <div class="monitor-top"><span class="monitor-brand">MED<span>CORE</span></span><span class="monitor-live"><i class="fa-solid fa-circle"></i> LIVE</span></div>
- <div class="monitor-screen"><div class="screen-meta"><span>ECG · LEAD II</span><span>72 <small>BPM</small></span></div>
-  <svg class="ecg" viewBox="0 0 440 100" preserveAspectRatio="none" aria-hidden="true"><path class="ecg-grid" d="M0 20H440M0 50H440M0 80H440M55 0V100M110 0V100M165 0V100M220 0V100M275 0V100M330 0V100M385 0V100"/><path class="ecg-line" d="M0 52H75L90 49L101 52H123L136 57L149 48L163 52H178L190 52L200 17L211 87L223 36L234 52H278L291 49L302 52H324L337 58L350 47L364 52H379L391 52L401 18L412 86L424 36L435 52H450"/></svg>
-  <div class="screen-foot"><span>SpO₂ <b>98</b><small>%</small></span><span>RESP <b>16</b><small>/min</small></span><span>TEMP <b>36.8</b><small>°C</small></span></div>
- </div>
- <div class="monitor-controls"><span class="control-knob"></span><span class="control-key"></span><span class="control-key"></span><span class="control-key"></span><span class="control-key"></span><span class="control-speaker">•••••••</span></div>
- <div class="monitor-stand"></div><div class="monitor-base"></div>
-</div><div class="device-label device-b"><i class="fa-solid fa-wave-square"></i><span>Biomedical engineering</span></div></div>
-<div class="avatar-wrapper">
-                <div class="avatar-ring">
-                    <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/01feaff920786e694c66829b62327d84643171dd/aa.JPEG" alt="حسن فراس" class="profile-img">
-                </div>
-                <div class="verified-badge">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-            </div>
-            
-            <h1 class="name" id="name">حسن فراس</h1>
-            
-            <div class="badge-title">
-                <i class="fa-solid fa-microscope"></i>
-                <span id="badge-text">مهندس أجهزة طبية | صانع محتوى</span>
-            </div>
+<!-- 03 WORK -->
+<section class="work tint" id="work" aria-labelledby="h-work">
+  <div class="wrap work-head">
+    <div>
+      <h2 id="h-work" class="t-h2" data-i="workH">أعمال مختارة</h2>
+      <p class="t-lead c2 lead-gap" data-i="workLead">تغطيات الشركات في Health Expo Iraq، ومجموعة من تعاوناتي وشراكاتي الاستراتيجية.</p>
+    </div>
+    <a class="link only-wide-flex" href="https://www.instagram.com/z29u/" target="_blank" rel="noopener"><span data-i="workAll">كل المقاطع على إنستغرام <bdi>@z29u</bdi></span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="wrap cards-wrap">
+    <ul class="cards">
+      <li class="card"><a class="reel-cover e1" href="https://www.instagram.com/reel/DfEqsBbIJ5f/" target="_blank" rel="noopener" aria-label="تغطية Health Expo Iraq | الجزء الأول"><span class="rc-num">01</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">تغطية Health Expo Iraq | الجزء الأول</h3><a class="link reel-link" href="https://www.instagram.com/reel/DfEqsBbIJ5f/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover e2" href="https://www.instagram.com/reel/DfFZAiIoKFt/" target="_blank" rel="noopener" aria-label="تغطية Health Expo Iraq | الجزء الثاني"><span class="rc-num">02</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">تغطية Health Expo Iraq | الجزء الثاني</h3><a class="link reel-link" href="https://www.instagram.com/reel/DfFZAiIoKFt/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover e3" href="https://www.instagram.com/reel/DfIPGSmI18t/" target="_blank" rel="noopener" aria-label="تغطية Health Expo Iraq | الجزء الثالث"><span class="rc-num">03</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">تغطية Health Expo Iraq | الجزء الثالث</h3><a class="link reel-link" href="https://www.instagram.com/reel/DfIPGSmI18t/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover e4" href="https://www.instagram.com/reel/DfJz-T4It3G/" target="_blank" rel="noopener" aria-label="تغطية Health Expo Iraq | الجزء الرابع"><span class="rc-num">04</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">تغطية Health Expo Iraq | الجزء الرابع</h3><a class="link reel-link" href="https://www.instagram.com/reel/DfJz-T4It3G/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover e5" href="https://www.instagram.com/reel/DfKcjuDIuqO/" target="_blank" rel="noopener" aria-label="تغطية Health Expo Iraq | الجزء الخامس"><span class="rc-num">05</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">تغطية Health Expo Iraq | الجزء الخامس</h3><a class="link reel-link" href="https://www.instagram.com/reel/DfKcjuDIuqO/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover e6" href="https://www.instagram.com/reel/DfK23-2IiLO/" target="_blank" rel="noopener" aria-label="تغطية Health Expo Iraq | الجزء السادس"><span class="rc-num">06</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">تغطية Health Expo Iraq | الجزء السادس</h3><a class="link reel-link" href="https://www.instagram.com/reel/DfK23-2IiLO/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover e7" href="https://www.instagram.com/reel/De6cbWwIvi1/" target="_blank" rel="noopener" aria-label="دعوة لحضور Health Expo Iraq"><span class="rc-num">07</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Health Expo Iraq</span></a><h3 class="t-h3">دعوة لحضور Health Expo Iraq</h3><a class="link reel-link" href="https://www.instagram.com/reel/De6cbWwIvi1/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover c1" href="https://www.instagram.com/reel/Dc6izwoIlST/" target="_blank" rel="noopener" aria-label="تعاون مع سوشي بغداد"><span class="rc-num">08</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Instagram Reel</span></a><h3 class="t-h3" data-i="w1">تعاون مع سوشي بغداد</h3><a class="link reel-link" href="https://www.instagram.com/reel/Dc6izwoIlST/" target="_blank" rel="noopener"><span data-i="w1m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover c2" href="https://www.instagram.com/reel/Dc1BtpVBPDg/" target="_blank" rel="noopener" aria-label="إعلان لملازم الأجهزة الطبية للصف السادس الصناعي"><span class="rc-num">09</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Instagram Reel</span></a><h3 class="t-h3" data-i="w2">إعلان لملازم الأجهزة الطبية للصف السادس الصناعي</h3><a class="link reel-link" href="https://www.instagram.com/reel/Dc1BtpVBPDg/" target="_blank" rel="noopener"><span data-i="w2m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover c3" href="https://www.instagram.com/reel/DX7LDxlojOb/" target="_blank" rel="noopener" aria-label="إعلان لمجموعة كتب مكتبة زوين"><span class="rc-num">10</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Instagram Reel</span></a><h3 class="t-h3" data-i="w3">إعلان لمجموعة كتب مكتبة زوين</h3><a class="link reel-link" href="https://www.instagram.com/reel/DX7LDxlojOb/" target="_blank" rel="noopener"><span data-i="w3m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover c4" href="https://www.instagram.com/reel/DPcMj-MiByN/" target="_blank" rel="noopener" aria-label="إعلان لمنصة هيبك"><span class="rc-num">11</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Instagram Reel</span></a><h3 class="t-h3" data-i="w4">إعلان لمنصة هيبك</h3><a class="link reel-link" href="https://www.instagram.com/reel/DPcMj-MiByN/" target="_blank" rel="noopener"><span data-i="w4m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li class="card"><a class="reel-cover c5" href="https://www.instagram.com/reel/DOQ-z6jiAGC/" target="_blank" rel="noopener" aria-label="إعلان لدار مشروع مثقف"><span class="rc-num">12</span><span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rc-tag">Instagram Reel</span></a><h3 class="t-h3" data-i="w5">إعلان لدار مشروع مثقف</h3><a class="link reel-link" href="https://www.instagram.com/reel/DOQ-z6jiAGC/" target="_blank" rel="noopener"><span data-i="w5m">شاهد الفيديو على إنستغرام</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap only-narrow-flex work-all"><a class="link" href="https://www.instagram.com/z29u/" target="_blank" rel="noopener"><span data-i="workAll">كل المقاطع على إنستغرام <bdi>@z29u</bdi></span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</section>
 
-            <p class="bio" id="bio">
-                مرحباً بكم في صفحتي الرسمية. أشارك معكم شغفي في الأجهزة الطبية والتقنية وخبراتي في المجال، بالإضافة إلى تغطية أحدث الشراكات والتعاونات التجارية.
-            </p>
-        </div>
-
-
-        <section class="expertise-section" id="expertise">
-            <div class="section-title"><i class="fa-solid fa-briefcase-medical"></i> <span data-lang-ar="الخبرات والمسارات المهنية" data-lang-en="Professional experience">الخبرات والمسارات المهنية</span></div>
-            <div class="expertise-grid">
-                <article class="expertise-card"><div class="expertise-icon"><i class="fa-solid fa-chalkboard-user"></i></div><h3 data-lang-ar="ورش تدريبية في مجال الأجهزة الطبية والقطاع الخاص بمجال الهندسة الطبية" data-lang-en="Workshops on medical devices and the private healthcare sector in biomedical engineering">ورش تدريبية في مجال الأجهزة الطبية والقطاع الخاص بمجال الهندسة الطبية</h3><p data-lang-ar="تقديم الورش والدورات التدريبية التي تستهدف المهندسين حديثي التخرج والطلاب، لتعريفهم بالأجهزة الطبية والقطاع الخاص ودور المهندس الطبي في هذا المجال." data-lang-en="Training workshops for recent engineering graduates and students, introducing medical devices, the private sector, and the role of biomedical engineers within it.">تقديم الورش والدورات التدريبية التي تستهدف المهندسين حديثي التخرج والطلاب، لتعريفهم بالأجهزة الطبية والقطاع الخاص ودور المهندس الطبي في هذا المجال.</p></article>
-                <article class="expertise-card"><div class="expertise-icon"><i class="fa-solid fa-tower-broadcast"></i></div><h3 data-lang-ar="ظهور إعلامي تلفزيوني" data-lang-en="Television appearances">ظهور إعلامي تلفزيوني</h3><p data-lang-ar="مشاركات في قنوات تلفزيونية للحديث عن الأجهزة الطبية والقطاع الصحي." data-lang-en="Television features discussing medical devices and healthcare.">مشاركات في قنوات تلفزيونية للحديث عن الأجهزة الطبية والقطاع الصحي.</p></article>                <article class="expertise-card"><div class="expertise-icon"><i class="fa-solid fa-pen-nib"></i></div><h3 data-lang-ar="صناعة المحتوى الهندسي" data-lang-en="Engineering content creation">صناعة المحتوى الهندسي</h3><p data-lang-ar="صناعة محتوى هندسي على مدى ثلاث سنوات، لتقديم معلومات مهمة لطلبة الهندسة وحديثي التخرج عن الأجهزة الطبية، وتسليط الضوء على أحدث التقنيات وتطورات الشركات والقطاعات الأهلية." data-lang-en="Three years creating engineering content to share useful information about medical devices with engineering students and recent graduates, highlight new technologies, and cover developments across private companies and sectors.">صناعة محتوى هندسي على مدى ثلاث سنوات، لتقديم معلومات مهمة لطلبة الهندسة وحديثي التخرج عن الأجهزة الطبية، وتسليط الضوء على أحدث التقنيات وتطورات الشركات والقطاعات الأهلية.</p></article>                <article class="expertise-card"><div class="expertise-icon"><i class="fa-solid fa-comments"></i></div><h3 data-lang-ar="ندوات وجلسات حوارية" data-lang-en="Seminars & discussion sessions">ندوات وجلسات حوارية</h3><p data-lang-ar="تقديم ندوات وجلسات حوارية حول هندسة الأجهزة الطبية، للتعريف بالمجال وواقع وجود هذا التخصص وفرصه في العراق." data-lang-en="Leading seminars and discussion sessions on medical device engineering, introducing the field and its presence and opportunities in Iraq.">تقديم ندوات وجلسات حوارية حول هندسة الأجهزة الطبية، للتعريف بالمجال وواقع وجود هذا التخصص وفرصه في العراق.</p></article>
-            </div>
-        </section>
-        <!-- Stats Section -->
-        <div class="section-title stats-section-title"><i class="fa-solid fa-chart-line"></i> <span data-lang-ar="الأثر الرقمي والتعاونات" data-lang-en="Digital reach & collaborations">الأثر الرقمي والتعاونات</span></div>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon insta"><i class="fa-brands fa-instagram"></i></div>
-                <div class="stat-number">1M+</div>
-                <div class="stat-label" id="stat-insta">زيارات الإنستغرام</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon tiktok"><i class="fa-brands fa-tiktok"></i></div>
-                <div class="stat-number">9M+</div>
-                <div class="stat-label" id="stat-tiktok">زيارات التيك توك</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon collab"><i class="fa-solid fa-handshake"></i></div>
-                <div class="stat-number">6+</div>
-                <div class="stat-label" id="stat-collab">تعاونات تجارية</div>
-            </div>
-        </div>
-
-        <!-- Strategic Collaborations Section (Continuous Loop) -->
-        <div class="section-title">
-            <i class="fa-solid fa-handshake-angle"></i> <span id="sec-partners">التعاونات والشراكات الاستراتيجية</span>
-        </div>
-
-        <div class="partners-section">
-            <div class="partners-track" id="partnersTrack">
-                <!-- Group 1 -->
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/main/%D8%B5%D9%88%D8%B1%D8%A9%206.jpg" alt="Health Expo Iraq" class="partner-logo" onerror="this.src='https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%201.jpg'">
-                    </div>
-                    <div class="partner-name" data-ar="Health Expo Iraq" data-en="Health Expo Iraq">Health Expo Iraq</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%202.jpg" alt="مشروع مثقف ET" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="مشروع مثقف ET" data-en="Educated Project (ET)">مشروع مثقف ET</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/main/%D8%B5%D9%88%D8%B1%D8%A9%204.jpg" alt="منصة التعليم العالي HEPIQ" class="partner-logo" onerror="this.src='https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%203.jpg'">
-                    </div>
-                    <div class="partner-name" data-ar="منصة التعليم العالي HEPIQ" data-en="HEPIQ Platform">منصة التعليم العالي HEPIQ</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/main/%D8%B5%D9%88%D8%B1%D8%A9%203.jpg" alt="رابطة رواد هندسة الطب الحياتي" class="partner-logo" onerror="this.src='https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%204.jpg'">
-                    </div>
-                    <div class="partner-name" data-ar="رابطة رواد هندسة الطب الحياتي" data-en="Pioneers of B.M.E">رابطة رواد هندسة الطب الحياتي</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%205.jpg" alt="زوين للكتب الهندسية" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="زوين للكتب الهندسية" data-en="Zowin Engineering Books">زوين للكتب الهندسية</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/f0c026813395ee6edb5aca8df77ed751d8545fdb/%D8%B5%D9%88%D8%B1%D8%A9%207.jpg" alt="شركة QI" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="شركة كي كارد (QI)" data-en="Qi Card Company">شركة كي كارد (QI)</div>
-                </div>
-
-                <!-- Group 2 Duplicate for Loop -->
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/main/%D8%B5%D9%88%D8%B1%D8%A9%206.jpg" alt="Health Expo Iraq" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="Health Expo Iraq" data-en="Health Expo Iraq">Health Expo Iraq</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%202.jpg" alt="مشروع مثقف ET" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="مشروع مثقف ET" data-en="Educated Project (ET)">مشروع مثقف ET</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/main/%D8%B5%D9%88%D8%B1%D8%A9%204.jpg" alt="منصة التعليم العالي HEPIQ" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="منصة التعليم العالي HEPIQ" data-en="HEPIQ Platform">منصة التعليم العالي HEPIQ</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/main/%D8%B5%D9%88%D8%B1%D8%A9%203.jpg" alt="رابطة رواد هندسة الطب الحياتي" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="رابطة رواد هندسة الطب الحياتي" data-en="Pioneers of B.M.E">رابطة رواد هندسة الطب الحياتي</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/70c8c019678502d88b430431e6e0bc7ac0c2e933/%D8%B5%D9%88%D8%B1%D8%A9%205.jpg" alt="زوين للكتب الهندسية" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="زوين للكتب الهندسية" data-en="Zowin Engineering Books">زوين للكتب الهندسية</div>
-                </div>
-                <div class="partner-card">
-                    <div class="partner-logo-wrap">
-                        <img src="https://raw.githubusercontent.com/Hasan-firas/hasan/f0c026813395ee6edb5aca8df77ed751d8545fdb/%D8%B5%D9%88%D8%B1%D8%A9%207.jpg" alt="شركة QI" class="partner-logo">
-                    </div>
-                    <div class="partner-name" data-ar="شركة كي كارد (QI)" data-en="Qi Card Company">شركة كي كارد (QI)</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Social Links Section -->
-        <div class="section-title">
-            <i class="fa-solid fa-globe"></i> <span id="sec-social">حساباتي الرسمية</span>
-        </div>
-
-        <div class="links-list">
-            <!-- Instagram -->
-            <a href="https://instagram.com/z29u" target="_blank" class="link-item">
-                <div class="link-left">
-                    <div class="link-icon insta">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <div>
-                        <div class="link-title" id="title-insta">حساب الإنستغرام</div>
-                        <div class="link-handle">@z29u</div>
-                    </div>
-                </div>
-                <div class="link-arrow">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </div>
-            </a>
-
-            <!-- TikTok -->
-            <a href="https://www.tiktok.com/@1_6c" target="_blank" class="link-item">
-                <div class="link-left">
-                    <div class="link-icon tiktok">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </div>
-                    <div>
-                        <div class="link-title" id="title-tiktok">حساب التيك توك</div>
-                        <div class="link-handle">@1_6c</div>
-                    </div>
-                </div>
-                <div class="link-arrow">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </div>
-            </a>
-        </div>
-
-        <!-- Commercial / Ad Section (Moved to the bottom) -->
-        <div class="section-title">
-            <i class="fa-solid fa-briefcase"></i> <span id="sec-commercial">الإعلانات والتعاون التجاري</span>
-        </div>
-
-        <div class="ad-card">
-            <div class="ad-header">
-                <div class="ad-info">
-                    <div class="ad-icon">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                    <div class="ad-text">
-                        <h3 id="wa-title">مباشر واتساب للأعمال</h3>
-                    </div>
-                </div>
-            </div>
-            <div class="ad-actions">
-                <a href="https://wa.me/9647835552957" target="_blank" class="btn-whatsapp">
-                    <i class="fa-solid fa-paper-plane"></i> <span id="btn-chat">مراسلة</span>
-                </a>
-                <button class="btn-copy" onclick="copyNumber('+9647835552957')">
-                    <i class="fa-regular fa-copy"></i> <span id="btn-copy-text">نسخ</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer id="footer">
-            © HaSaN FiRaS | جميع الحقوق محفوظة
-        </footer>
-
+<!-- 04 SERVICES -->
+<section class="services" id="services" aria-labelledby="h-svc">
+  <div class="wrap">
+    <h2 id="h-svc" class="t-h2" data-i="svcH">الخدمات</h2>
+    <p class="t-lead c2 lead-gap svc-lead sp-head" data-i="svcLead">محتوى مصمَّم للشركات والقطاع الخاص، بلغة صحيحة علمياً وقريبة من الجمهور. كل تعاون يُتفق عليه حسب احتياج الشركة.</p>
+    <div class="panels">
+      <article class="panel">
+        <div class="panel-head"><h3 class="t-brand" data-i="g1">للشركات</h3><p class="sub t-body" data-i="g1s">تصوير ومحتوى وتغطيات</p></div>
+        <div class="svc"><h4 class="t-h3" style="margin:0" data-i="v1">تصوير UGC</h4><p class="t-body" data-i="v1b">فيديوهات قصيرة طبيعية بأسلوب صانع المحتوى، جاهزة للنشر على حسابات الشركة أو للاستخدام في الإعلانات الممولة.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%86%D8%AD%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20___%20%D9%88%D9%86%D8%B1%D9%8A%D8%AF%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20UGC%20%D8%B9%D9%86%20___"><span data-i="v1c">اطلب فيديو UGC</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="svc"><h4 class="t-h3" style="margin:0" data-i="v2">تصوير الأجهزة الطبية</h4><p class="t-body" data-i="v2b">شرح الجهاز وطريقة عمله ومميزاته أمام الكاميرا بدقة هندسية، بأسلوب يفهمه الطبيب والمهندس والمشتري.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%86%D8%AD%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20___%20%D9%88%D9%86%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%20%D8%AC%D9%87%D8%A7%D8%B2%20___"><span data-i="v2c">صوّر جهازك</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="svc"><h4 class="t-h3" style="margin:0" data-i="v3">تغطية المؤتمرات والمعارض</h4><p class="t-body" data-i="v3b">تغطية جناح الشركة في المعارض والمؤتمرات الطبية: ريلز سريعة، ومقابلات، وعرض للمنتجات، مثل تغطياتي في <bdi>Health&nbsp;Expo&nbsp;Iraq</bdi>.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%86%D8%AD%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20___%20%D9%88%D9%86%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D8%AC%D9%86%D8%A7%D8%AD%D9%86%D8%A7%20%D9%81%D9%8A%20___"><span data-i="v3c">احجز تغطية</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="svc"><h4 class="t-h3" style="margin:0" data-i="v4">إعلان على حساباتي</h4><p class="t-body" data-i="v4b">نشر محتوى الشركة لجمهوري من طلبة الهندسة والمهندسين والكوادر الطبية على تيك توك وإنستغرام.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%86%D8%AD%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20___%20%D9%88%D9%86%D8%B1%D9%8A%D8%AF%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D9%8B%20%D8%B9%D9%84%D9%89%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%D9%83"><span data-i="v4c">راسلني للتعاون</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3 class="t-brand" data-i="g2">للجامعات والطلبة</h3><p class="sub t-body" data-i="g2s">حضورياً في الميدان</p></div>
+        <div class="svc"><h4 class="t-h3" style="margin:0" data-i="v5">ورش تدريبية</h4><p class="t-body" data-i="v5b">ورش ودورات تدريبية للطلبة والمهندسين حديثي التخرج، للتعريف بالأجهزة الطبية والقطاع الخاص ودور المهندس الطبي فيه.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9"><span data-i="v5c">اطلب ورشة</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="svc"><h4 class="t-h3" style="margin:0" data-i="v6">ندوات وجلسات حوارية</h4><p class="t-body" data-i="v6b">ندوات وجلسات حوارية حول هندسة الأجهزة الطبية، للتعريف بالمجال وواقع هذا التخصص وفرصه في العراق.</p><a class="link" target="_blank" rel="noopener" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%AF%D8%B9%D9%88%D9%83%20%D9%84%D9%86%D8%AF%D9%88%D8%A9"><span data-i="v6c">ادعُني لندوة</span><svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
     </div>
 
-    <!-- Toast Component -->
-    <div id="toast" class="toast">تم نسخ الرقم بنجاح!</div>
+    <div class="why">
+      <h3 class="t-h3" data-i="whyH">لماذا تتعاون معي؟</h3>
+      <ul class="why-list">
+        <li><span class="why-n">01</span><h4 class="t-brand" data-i="y1">مهندس قبل أن أكون صانع محتوى</h4><p class="t-body c2" data-i="y1b">أفهم الجهاز ومواصفاته، فلا أخطاء علمية في المحتوى ولا مبالغات تضر بسمعة الشركة.</p></li>
+        <li><span class="why-n">02</span><h4 class="t-brand" data-i="y2">جمهور متخصص</h4><p class="t-body c2" data-i="y2b">متابعون من طلبة الهندسة والمهندسين والكوادر الطبية، أي الفئة التي تستهدفها شركات الأجهزة الطبية.</p></li>
+        <li><span class="why-n">03</span><h4 class="t-brand" data-i="y3">خبرة ميدانية</h4><p class="t-body c2" data-i="y3b">تغطيات لشركات في <bdi>Health&nbsp;Expo&nbsp;Iraq</bdi>، وأكثر من 6 تعاونات تجارية، وظهور تلفزيوني.</p></li>
+      </ul>
+      <h3 class="t-h3" data-i="howH">كيف نعمل؟</h3>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><h4 class="t-brand" data-i="h1">تواصل</h4><p class="t-body c2" data-i="h1b">راسلني على واتساب بفكرتك أو بالمنتج الذي تريد إبرازه.</p></div></li>
+        <li><span class="step-n">2</span><div><h4 class="t-brand" data-i="h2">فكرة وسكربت</h4><p class="t-body c2" data-i="h2b">نتفق على الفكرة والرسالة وعدد الفيديوهات والتفاصيل.</p></div></li>
+        <li><span class="step-n">3</span><div><h4 class="t-brand" data-i="h3">تصوير وتسليم</h4><p class="t-body c2" data-i="h3b">أصوّر وأسلّم الفيديوهات جاهزة للنشر في الموعد المتفق عليه.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-    <script>
-        let currentLang = 'ar';
+<!-- 05 ABOUT -->
+<section class="about tint" id="about" aria-labelledby="h-about">
+  <div class="wrap grid">
+    <div class="story">
+      <h2 id="h-about" class="t-h2" data-i="aboutH">عنّي</h2>
+      <p class="t-lead c2" data-i="aboutLead">مهندس أجهزة طبية وصانع محتوى. منذ ثلاث سنوات أشرح الأجهزة الطبية لطلبة الهندسة وحديثي التخرج، وأنقل لهم واقع القطاع الخاص وفرص هذا التخصص في العراق.</p>
+      <!-- TO FILL: a second real photo (workshop / expo, 4:5) goes here -->
+    </div>
+    <div class="timeline">
+      <h3 class="t-h3 tl-title" data-i="tlH">المسار</h3>
+      <ol class="tl">
+        <li><span class="t-meta when" data-i="m1w">2025</span><h4 class="t-brand" style="margin:0" data-i="m1">التخرج في هندسة الأجهزة الطبية</h4></li>
+        <li><span class="t-meta when" data-i="m2w">منذ 3 سنوات</span><h4 class="t-brand" style="margin:0" data-i="m2">بداية صناعة المحتوى الهندسي</h4><p class="t-body" data-i="m2b">محتوى يعرّف طلبة الهندسة وحديثي التخرج بالأجهزة الطبية وأحدث التقنيات.</p></li>
+        <li><span class="t-meta when" data-i="m3w">منذ 3 سنوات</span><h4 class="t-brand" style="margin:0" data-i="m3">ورش تدريبية للطلبة وحديثي التخرج</h4><p class="t-body" data-i="m3b">تعريف بالأجهزة الطبية والقطاع الخاص ودور المهندس الطبي.</p></li>
+        <li><h4 class="t-brand" style="margin:0" data-i="m4">ظهور تلفزيوني</h4><p class="t-body" data-i="m4b">مشاركات للحديث عن الأجهزة الطبية والقطاع الصحي.</p></li>
+        <li><h4 class="t-brand" style="margin:0" data-i="m5">أكثر من 6 تعاونات تجارية</h4><p class="t-body" data-i="m5b">منها <bdi>Health&nbsp;Expo&nbsp;Iraq</bdi> ورابطة رواد هندسة الطب الحياتي.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-        const translations = {
-            ar: {
-                langBtn: "English",
-                name: "حسن فراس",
-                badge: "مهندس أجهزة طبية | صانع محتوى",
-                bio: "مرحباً بكم في صفحتي الرسمية. أشارك معكم شغفي في الأجهزة الطبية والتقنية وخبراتي في المجال، بالإضافة إلى تغطية أحدث الشراكات والتعاونات التجارية.",
-                statInsta: "زيارات الإنستغرام",
-                statTiktok: "زيارات التيك توك",
-                statCollab: "تعاونات تجارية",
-                secCommercial: "الإعلانات والتعاون التجاري",
-                secPartners: "التعاونات والشراكات الاستراتيجية",
-                waTitle: "مباشر واتساب للأعمال",
-                btnChat: "مراسلة",
-                btnCopy: "نسخ",
-                secSocial: "حساباتي الرسمية",
-                titleInsta: "حساب الإنستغرام",
-                titleTiktok: "حساب التيك توك",
-                footer: "© HaSaN FiRaS | جميع الحقوق محفوظة",
-                toastMsg: "تم نسخ الرقم بنجاح!"
-            },
-            en: {
-                langBtn: "عربي",
-                name: "HaSaN FiRaS",
-                badge: "Medical instrumentation engineer | Content Creator",
-                bio: "Welcome to my official page. I share my passion for medical instrumentation and technology, my experience in the field, and updates on recent partnerships and commercial collaborations.",
-                statInsta: "Instagram Visits",
-                statTiktok: "TikTok Visits",
-                statCollab: "Brand Collaborations",
-                secCommercial: "Ads & Business Inquiries",
-                secPartners: "Strategic Collaborations & Partners",
-                waTitle: "WhatsApp Business Direct",
-                btnChat: "Message",
-                btnCopy: "Copy",
-                secSocial: "Official Accounts",
-                titleInsta: "Instagram Profile",
-                titleTiktok: "TikTok Profile",
-                footer: "© HaSaN FiRaS | All Rights Reserved",
-                toastMsg: "Number copied successfully!"
-            }
-        };
+<!-- 06 PRESS -->
+<section class="press band" id="press" aria-labelledby="h-press">
+  <div class="wrap grid">
+    <div class="press-head">
+      <h2 id="h-press" class="t-h2" data-i="pressH">الظهور الإعلامي</h2>
+      <p class="t-lead lead" data-i="pressLead">مشاركات في قنوات تلفزيونية للحديث عن الأجهزة الطبية والقطاع الصحي.</p>
+    </div>
+    <figure class="press-media" style="margin:0">
+      <img src="img/3a0ffd8005.png" width="1280" height="739" alt="لقطة من قناة السومرية" data-i-alt="altTv" loading="lazy">
+      <figcaption class="t-meta" data-i="tvCap">من حلقة على قناة السومرية</figcaption>
+    </figure>
+    
+  </div>
+</section>
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            const t = translations[currentLang];
+<!-- 07 CONTACT -->
+<section class="contact saffron" id="contact" aria-labelledby="h-contact">
+  <div class="wrap grid">
+    <div class="c-main">
+      <h2 id="h-contact" class="t-h2" data-i="cH">لنصنع محتوى شركتك</h2>
+      <p class="t-lead" data-i="cLead">تصوير UGC، أو تصوير جهاز طبي، أو تغطية مؤتمر أو معرض؟ راسلني على واتساب للأعمال ونتفق على التفاصيل حسب احتياج شركتك.</p>
+      <div class="c-ctas">
+        <a class="btn btn-dark" href="https://wa.me/9647835552957?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%AD%D8%B3%D9%86%D8%8C%20%D9%86%D8%AD%D9%86%20%D8%B4%D8%B1%D9%83%D8%A9%20___%20%D9%88%D9%86%D8%B1%D9%8A%D8%AF%20___%20(%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%20UGC%20%2F%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%B7%D8%A8%D9%8A%20%2F%20%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D9%85%D8%A4%D8%AA%D9%85%D8%B1%20%D8%A3%D9%88%20%D9%85%D8%B9%D8%B1%D8%B6)" target="_blank" rel="noopener"><span data-i="cWa">راسلني على واتساب</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F3F4F2" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      </div>
+    </div>
+    <div class="c-side">
+      <h3 class="t-brand" data-i="accH">حساباتي الرسمية</h3>
+      <a class="acc" href="https://instagram.com/z29u" target="_blank" rel="noopener"><span class="t-body" data-i="accIg">إنستغرام</span><span class="t-h3" style="display:block"><bdi>@z29u</bdi></span></a>
+      <a class="acc" href="https://www.tiktok.com/@1_6c" target="_blank" rel="noopener"><span class="t-body" data-i="accTt">تيك توك</span><span class="t-h3" style="display:block"><bdi>@1_6c</bdi></span></a>
+    </div>
+  </div>
+</section>
+</main>
 
-            document.documentElement.setAttribute('lang', currentLang);
-            document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+<footer>
+  <div class="wrap">
+    <div><p class="t-brand" data-i="name">حسن فراس</p><p class="t-meta c2" style="margin-top:4px" data-i="copy">© 2026 حسن فراس | جميع الحقوق محفوظة</p></div>
+    <nav aria-label="روابط" data-i-aria="footAria"><a class="t-meta" href="#work" data-i="nWork">الأعمال</a><a class="t-meta" href="#services" data-i="nSvc">الخدمات</a><a class="t-meta" href="#about" data-i="nAbout">عنّي</a><a class="t-meta" href="#press" data-i="nPress">الإعلام</a><a class="t-meta" href="#contact" data-i="nContact">تواصل</a></nav>
+  </div>
+</footer>
 
-            document.getElementById('lang-btn-text').innerText = t.langBtn;
-            document.getElementById('name').innerText = t.name;
-            document.getElementById('badge-text').innerText = t.badge;
-            document.getElementById('bio').innerText = t.bio;
-            document.getElementById('stat-insta').innerText = t.statInsta;
-            document.getElementById('stat-tiktok').innerText = t.statTiktok;
-            document.getElementById('stat-collab').innerText = t.statCollab;
-            document.getElementById('sec-commercial').innerText = t.secCommercial;
-            document.getElementById('sec-partners').innerText = t.secPartners;
-            document.getElementById('wa-title').innerText = t.waTitle;
-            document.getElementById('btn-chat').innerText = t.btnChat;
-            document.getElementById('btn-copy-text').innerText = t.btnCopy;
-            document.getElementById('sec-social').innerText = t.secSocial;
-            document.getElementById('title-insta').innerText = t.titleInsta;
-            document.getElementById('title-tiktok').innerText = t.titleTiktok;
-            document.getElementById('footer').innerText = t.footer;
-            document.getElementById('toast').innerText = t.toastMsg;
-
-            const partnerNames = document.querySelectorAll('.partner-name');
-            partnerNames.forEach(el => {
-                el.innerText = el.getAttribute(`data-${currentLang}`);
-            });
-            document.querySelectorAll("[data-lang-ar]").forEach(el => { el.textContent = el.getAttribute("data-lang-" + currentLang); });
-        }
-
-        function copyNumber(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                const toast = document.getElementById('toast');
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2000);
-            });
-        }
-    (()=>{const scene=document.querySelector('.device-art');if(!scene||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let frame=0,target=0,current=0;const move=()=>{target=scrollY;if(frame)return;const draw=()=>{current+=(target-current)*.1;scene.style.setProperty('--y',`${Math.sin(current/400)*8}px`);scene.style.setProperty('--r',`${Math.sin(current/650)*2.5}deg`);if(Math.abs(target-current)>.5)frame=requestAnimationFrame(draw);else frame=0};frame=requestAnimationFrame(draw)};addEventListener('scroll',move,{passive:true});addEventListener('resize',move,{passive:true});scene.addEventListener('pointermove',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const r=scene.getBoundingClientRect();scene.style.setProperty('--r',`${((e.clientX-r.left)/r.width-.5)*4}deg`)});move()})();
-let uiAudioContext;function playSoftButtonSound(){try{const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;if(!uiAudioContext)uiAudioContext=new AudioCtor();if(uiAudioContext.state==='suspended')uiAudioContext.resume();const now=uiAudioContext.currentTime;const tone=uiAudioContext.createOscillator();const volume=uiAudioContext.createGain();tone.type='sine';tone.frequency.setValueAtTime(680,now);tone.frequency.exponentialRampToValueAtTime(520,now+.045);volume.gain.setValueAtTime(.0001,now);volume.gain.exponentialRampToValueAtTime(.022,now+.006);volume.gain.exponentialRampToValueAtTime(.0001,now+.06);tone.connect(volume);volume.connect(uiAudioContext.destination);tone.start(now);tone.stop(now+.065)}catch(_){}}
-document.addEventListener('click',event=>{if(event.target.closest('button,a'))playSoftButtonSound()});
+<script>
+(()=>{
+const EN={role:"Medical instrumentation engineer · Content creator for brands",heroLead:"Content that showcases your devices and brings your company closer to its audience: UGC, medical device videos, and conference and expo coverage, from an engineer who understands the product before filming it.",ctaWa:"Book a shoot for your company",ctaWork:"See the work",svcLead:"Content built for companies and the private sector: scientifically accurate and easy to follow. Every deal is tailored to the company.",g1:"For companies",g1s:"Filming, content and coverage",v1:"UGC videos",v1b:"Short, natural creator-style videos, ready for the brand's own accounts or paid ads.",v1c:"Request UGC",v2:"Medical device videos",v2b:"Explaining the device, how it works and its features on camera with engineering accuracy, for doctors, engineers and buyers.",v2c:"Film your device",v3:"Conference & expo coverage",v3b:"Covering your booth at medical expos and conferences: quick reels, interviews and product showcases, like my Health Expo Iraq coverage.",v3c:"Book coverage",v4:"Ads on my accounts",v4b:"Publishing your content to my audience of engineering students, engineers and medical staff on TikTok and Instagram.",v4c:"Message me",g2:"For universities & students",g2s:"In person",v5:"Workshops",v5b:"Training workshops for students and new graduates on medical devices, the private sector and the role of the biomedical engineer.",v5c:"Request a workshop",v6:"Talks & panels",v6b:"Talks and panels on medical instrumentation engineering and its opportunities in Iraq.",v6c:"Invite me",whyH:"Why work with me?",y1:"An engineer first",y1b:"I understand the device and its specs, so no scientific errors or exaggerations that hurt your brand.",y2:"A specialised audience",y2b:"Followers are engineering students, engineers and medical staff: exactly who medical device companies target.",y3:"Field experience",y3b:"Coverage for companies at Health Expo Iraq, 6+ brand collaborations, and TV appearances.",howH:"How we work",h1:"Reach out",h1b:"Message me on WhatsApp with your idea or the product to highlight.",h2:"Idea & script",h2b:"We agree on the idea, message, number of videos and details.",h3:"Shoot & deliver",h3b:"I film and deliver ready-to-post videos on the agreed date.",cH:"Let's make your company's content",cLead:"UGC, a medical device video, or conference coverage? Message me on WhatsApp Business and we'll agree on details for your company.",cWa:"Message me on WhatsApp",name:"Hassan Firas",navAria:"Sections",nWork:"Work",nSvc:"Services",nAbout:"About",nPress:"Press",nContact:"Contact",waShort:"WhatsApp",menu:"Menu",close:"Close",
+role:"Medical instrumentation engineer · Content creator",heroLead:"I share my passion for medical instrumentation and technology, my experience in the field, and coverage of the latest partnerships and brand collaborations.",ctaWa:"Message me on WhatsApp",ctaWork:"See my work",altHassan:"Portrait of Hassan Firas",
+proofH:"Digital reach and collaborations",s1:"TikTok visits",s2:"Instagram visits",s3:"TikTok likes",s3m:"Public count from the account, 18 Nov 2026",s3ms:"Public count, 18 Nov 2026",s4:"Brand collaborations",partnersH:"Strategic partners and collaborations",p2:"Muthaqqaf ET project",p3:"HEPIQ higher-education platform",p4:"Pioneers of Biomedical Engineering",p5:"Zawin engineering books",p6:"Qi Card (QI)",
+workH:"Selected work",workLead:"Company coverage at Health Expo Iraq, plus a selection of my collaborations and partnerships.",workAll:"All videos on Instagram <bdi>@z29u</bdi>",w1:"Collaboration with Sushi Baghdad",w1m:"Watch on Instagram",w2:"Ad for sixth-grade industrial medical instrumentation notes",w2m:"Watch on Instagram",w3:"Ad for Zawin Library book collection",w3m:"Watch on Instagram",w4:"Ad for HEPIQ platform",w4m:"Watch on Instagram",w5:"Ad for Muthaqqaf ET project",w5m:"Watch on Instagram",
+svcH:"Services",svcLead:"Four ways to work together: in the field, or on screen.",g1:"In the field",g1s:"In person with students and engineers",v1:"Workshops",v1b:"Training workshops and courses for new graduates and students, introducing instrumentation devices, the private sector and the role of the biomedical engineer in it.",v1c:"Book a workshop",v2:"Seminars and panel talks",v2b:"Seminars and panel talks on medical instrumentation engineering: the field, the reality of this specialty and its opportunities in Iraq.",v2c:"Invite me to speak",
+g2:"On screen",g2s:"Content and brand collaborations",v3:"Engineering content",v3b:"Three years of engineering content for engineering students and new graduates about medical instrumentation, new technology and developments in companies and the private sector.",v3c:"Watch the content",v4:"Ads and brand collaborations",v4b:"Coverage of partnerships and brand collaborations for companies and platforms such as Health Expo Iraq, HEPIQ and Zawin engineering books.",v4c:"Message me to collaborate",
+aboutH:"About",aboutLead:"Medical instrumentation engineer and content creator. For three years I've explained medical instrumentation to engineering students and new graduates, and shown them the reality of the private sector and this specialty's opportunities in Iraq.",tlH:"Path",m1:"Graduated in medical instrumentation engineering",m1w:"2025",m2w:"3 years ago",m2:"Started making engineering content",m2b:"Information for engineering students and new graduates about medical instrumentation and new technology.",m3:"Training workshops for students and new graduates",m3w:"3 years ago",m3b:"Introducing medical instrumentation, the private sector and the role of the biomedical engineer.",m4:"TV appearance",m4b:"Talking about medical instrumentation and the health sector.",m5:"More than 6 brand collaborations",m5b:"Including Health Expo Iraq and the Pioneers of Biomedical Engineering.",
+pressH:"Media appearances",pressLead:"TV appearances talking about medical instrumentation and the health sector.",tvCap:"From an episode on Al Sumaria TV",altTv:"Still from Al Sumaria TV",
+cH:"Ads and brand collaborations",cLead:"For ads and brand collaborations, message me directly on WhatsApp Business.",cWa:"Message on WhatsApp",accH:"My official accounts",accIg:"Instagram",accTt:"TikTok",copy:"© Hassan Firas | All rights reserved",footAria:"Links"};
+const AR={}; const els=[...document.querySelectorAll('[data-i]')]; els.forEach(e=>{AR[e.dataset.i]=AR[e.dataset.i]??e.innerHTML;});
+const ariaEls=[...document.querySelectorAll('[data-i-aria]')], altEls=[...document.querySelectorAll('[data-i-alt]')];
+const ARA=new Map(ariaEls.map(e=>[e,e.getAttribute('aria-label')])), ARALT=new Map(altEls.map(e=>[e,e.alt]));
+const btn=document.getElementById('lang'); const arTitle=document.title, arDesc=document.querySelector('meta[name=description]').content;
+function apply(lang){
+  const en=lang==='en'; document.documentElement.lang=en?'en':'ar'; document.documentElement.dir=en?'ltr':'rtl';
+  els.forEach(e=>{ e.innerHTML = en ? (EN[e.dataset.i]??AR[e.dataset.i]) : AR[e.dataset.i]; });
+  ariaEls.forEach(e=>e.setAttribute('aria-label', en?(EN[e.dataset.iAria]||ARA.get(e)):ARA.get(e)));
+  altEls.forEach(e=>e.alt = en?(EN[e.dataset.iAlt]||ARALT.get(e)):ARALT.get(e));
+  btn.textContent=en?'عربي':'EN'; btn.lang=en?'ar':'en'; btn.setAttribute('aria-label', en?'التبديل إلى العربية':'Switch to English');
+  document.title=en?'Hassan Firas | Medical device engineer & content creator':arTitle;
+  document.querySelector('meta[name=description]').content=en?'Hassan Firas, medical device engineer and content creator. Workshops, seminars, engineering content and brand collaborations. Contact: WhatsApp Business.':arDesc;
+  try{ localStorage.setItem('hf-lang',lang); }catch(_){}
+  const u=new URL(location.href); if(en) u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); try{ history.replaceState(null,'',u); }catch(_){}
+}
+btn.addEventListener('click',()=>apply(document.documentElement.lang==='en'?'ar':'en'));
+let start='ar'; try{ start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hf-lang')||'ar'; }catch(_){}
+if(start==='en') apply('en');
+// mobile menu
+const menu=document.getElementById('menu');
+document.getElementById('menuBtn').addEventListener('click',()=>menu.showModal());
+document.getElementById('menuClose').addEventListener('click',()=>menu.close());
+menu.addEventListener('click',e=>{ if(e.target.tagName==='A'||e.target===menu) menu.close(); });
+})();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
